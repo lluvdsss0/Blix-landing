@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="660 2906 408 292" width="408" height="292" fill="none"><defs><filter id="filter4_f_328_265" x="583.1" y="2835.1" width="344.8" height="354.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="57.45" result="effect1_foregroundBlur_328_265"/>
+</filter>
+<filter id="filter5_f_328_265" x="876.1" y="2905.1" width="291.8" height="354.8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="57.45" result="effect1_foregroundBlur_328_265"/>
+</filter>
+</defs><g opacity="0.2" filter="url(#filter4_f_328_265)">
+<rect x="698" y="2950" width="115" height="125" fill="white"/>
+</g>
+<g opacity="0.4" filter="url(#filter5_f_328_265)">
+<rect x="991" y="3020" width="62" height="125" fill="#FB1521"/>
+</g>
+</svg>
