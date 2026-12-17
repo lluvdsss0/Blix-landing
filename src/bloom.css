@@ -1,0 +1,59 @@
+.botany{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:linear-gradient(#1b1b27,#2b2737 79%,#24212d 94%,#211d2a);--cycle:5.35s}
+.botany svg{display:block;width:100%;height:100%}
+.botany.growing .gem{animation:swim var(--cycle) ease-in-out infinite}
+.gem-0{--drift:-12px;--angle:-11deg;--light:.87s}
+.gem-1{--drift:15px;--angle:15deg;--light:1.16s}
+.gem-2{--drift:-17px;--angle:9deg;--light:1.47s}
+.botany.growing .gem-3,.botany.growing .gem-4{--drift:13px;--angle:26deg;animation:swim 2.8s ease-in-out infinite alternate}
+.botany.growing .gem-4{animation-delay:-1.6s;--drift:-15px}
+.botany.growing :is(.gem-0,.gem-1,.gem-2) .facet{animation:catch-light var(--cycle) var(--light) infinite}
+.botany.growing .charge{stroke-dasharray:1;animation:conduct var(--cycle) linear infinite}
+.botany.growing .sprout{transform-origin:426px 340px;animation:sprout var(--cycle) ease-in-out infinite}
+.left-leaf{transform-origin:433px 320px;--twist:-22deg}
+.high-leaf{transform-origin:485px 263px;--twist:17deg}
+.low-leaf{transform-origin:459px 299px;--twist:31deg}
+.botany.growing :is(.left-leaf,.high-leaf,.low-leaf){animation:unfold var(--cycle) ease-in-out infinite}
+.botany.growing .high-leaf{animation-delay:60ms}
+.botany.growing .low-leaf{animation-delay:110ms}
+.botany.growing .corolla{transform-origin:467px 215px;animation:blossom var(--cycle) ease-in-out infinite}
+.flash{opacity:0}
+.botany.growing .flash{animation:burst var(--cycle) ease-out infinite}
+.botany.growing .ember{animation:ember var(--cycle) var(--wait) ease-out infinite}
+@keyframes swim{
+  0%,19%,82%,100%{transform:none}
+  10%,92%{transform:translateY(var(--drift)) rotate(var(--angle))}
+  49%,65%{transform:translateY(2px) rotate(7deg)}
+}
+@keyframes conduct{0%,17%{stroke-dashoffset:1}41%,82%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:-1}}
+@keyframes catch-light{0%,7%,100%{opacity:0}2.5%{opacity:.94}}
+@keyframes sprout{
+  0%,40%,94%,100%{transform:scale(.025);opacity:0}
+  41%{opacity:1}
+  47%{transform:scale(1.09) rotate(2deg)}
+  51%{transform:scale(.96) rotate(-1deg)}
+  56%,82%{transform:none;opacity:1}
+  86%{transform:scale(1.03)}
+}
+@keyframes unfold{
+  0%,43%,92%,100%{transform:rotate(var(--twist)) scale(.05)}
+  49%,57%{transform:rotate(calc(var(--twist) * -.5))}
+  53%{transform:rotate(calc(var(--twist) * .63))}
+  61%{transform:rotate(calc(var(--twist) * .25))}
+  66%,83%{transform:none}
+  74%{transform:rotate(3deg)}
+}
+@keyframes blossom{
+  0%,44%,92%,100%{transform:scale(.04) rotate(-34deg)}
+  49%{transform:scale(1.15) rotate(6deg)}
+  53%{transform:scale(.95) rotate(-6deg)}
+  57%{transform:scale(1.04) rotate(3deg)}
+  62%,84%{transform:none}
+  74%{transform:rotate(-4deg)}
+}
+@keyframes burst{0%,44%,54%,100%{opacity:0}47%{opacity:.96}}
+@keyframes ember{
+  0%,46%,76%,100%{opacity:0;transform:scale(0)}
+  47%{opacity:1}
+  56%{opacity:1;transform:translate(var(--x),var(--y)) rotate(80deg)}
+  72%{opacity:0;transform:translate(calc(var(--x)*1.24),calc(var(--y) + 60px)) rotate(168deg) scale(.3)}
+}

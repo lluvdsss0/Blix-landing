@@ -1,6 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {asset,Lines,Pointer,Sprite,useVisible,Upload,noMotion} from './common'
+import {asset,Lines,Pointer,useVisible,Upload,noMotion} from './common'
 import {steps,questions,copyPrompt,appURL} from './content'
+import {Portal} from './Portal'
+import {Result} from './Result'
 import candles from './candles.json'
 
 export function Battle({active=true}){
@@ -67,11 +69,7 @@ function Quiz(){
       <span className="answer down-answer">{b}</span>
     </div>
     <Chart round={round}/>
-  </div>
-}
-function Result(){
-  return <div className="result" aria-label="Результат теста. Освоено 4 темы из 9, 44 процента. Повтори типы ценовой эластичности и факторы эластичности.">
-    {[0,1,2,3,4].map(i=><img key={i} className="result-part" style={{'--n':i}} src={asset('result'+i+'.svg')} alt=""/>)}
+    <Pointer index={3} part="demo-hand" key={'hand'+index}/>
   </div>
 }
 function UploadStory(){
@@ -100,9 +98,7 @@ function UploadStory(){
   }
   return <div className={'upload-story'+(mode?' interactive':'')} aria-label="Пример загрузки статьи в Blix"
     onKeyDown={e=>{if(e.key==='Escape')exit()}}>
-    <button className="inspect-button" ref={opener} onClick={()=>setMode('file')} aria-label="Попробовать выбрать файл или ввести текст" aria-expanded={!!mode}/>
-    <div className="inspector"><Sprite index={0}/></div>
-    <a className="glass" href={appURL}>
+    <a className="glass" ref={opener} href={appURL}>
       <img src={asset('glass.svg')} alt="Загрузить"/>
     </a>
     <div className="upload-dialog" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();select(e.dataTransfer.files)}}>
@@ -153,7 +149,6 @@ function CopyStory(){
     timeout.current=setTimeout(()=>setActual(''),ok?5000:14000)
   }
   return <div className={'copy-story '+(actual?'manual':'')}>
-    <div className="physicist"><Sprite index={2}/></div>
     <div className="callout">Промпт по ошибкам</div>
     <div className="prompt-text"><strong>Промпт по ошибкам</strong>{copyPrompt}</div>
     <button className="copy-icon" onClick={copy} aria-label="Скопировать промпт">
@@ -168,19 +163,18 @@ function Replay(){
     <span className="answer">Цена и объём вырастут</span>
     <Battle/>
     <span className="answer">Цена и объём снизятся</span>
+    <Pointer index={4} part="demo-hand"/>
   </div>
 }
 const demos = [UploadStory, Quiz, Result, Replay, CopyStory]
 function Step({index,parts}){
   const Story=demos[index],ref=useRef(null)
   const visible=useVisible(ref,'30px')
-  const pointer=[0,null,2,null,1][index]
   return <article ref={ref} className={'step step-'+index+(visible?' running':'')}>
     <h3>{parts[0]}</h3><p><Lines lines={parts.slice(1)}/></p>
-    {pointer!==null && <div className="dock" data-landing={pointer}/>}
     <Story/>
   </article>
 }
 export function Steps(){
-  return <div className="steps">{steps.map((s,i)=><Step key={i} index={i} parts={s}/>)}</div>
+  return <div className="steps">{steps.map((s,i)=><React.Fragment key={i}>{i===4&&<Portal index={3}/>}<Step index={i} parts={s}/></React.Fragment>)}</div>
 }

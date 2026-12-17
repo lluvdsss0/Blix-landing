@@ -23,6 +23,9 @@ export const groups = [
   [['Литератор','#9e334c'],['Астроном','#54b99a'],['Художник','#b183cf']],
   [['Экономист','#ffac18'],['Программист','#0a999c'],['Археолог','#ef7235']]
 ]
+const colors = new Map(groups.flat())
+colors.set('Микроэкономист',colors.get('Экономист'))
+export const fieldColor = field => colors.get(field) || '#9df026'
 export const features = [
   ['Проходи задания','вместе с другом'],
   ['Вступай в кланы','по интересам'],

@@ -9,8 +9,6 @@
   .button,.upload{width:auto;min-height:44px;font-size:clamp(14px,3.55vw,18px);gap:8px;padding:0 clamp(12px,4vw,25px);border-radius:12px}
   .button img{width:17px;height:17px}
   .hero{height:clamp(535px,76svh,740px);padding-top:20px;display:flex;flex-direction:column;align-items:center}
-  .sky{height:100%;object-fit:fill;min-width:0;left:0}
-  .light{width:130%;height:124%;left:-15%;object-fit:fill}
   header{top:auto;left:auto;position:relative;width:calc(100% - var(--pad) * 2);height:52px;padding:0 6px 0 13px;border-radius:16px;flex-shrink:0}
   .logo img{width:clamp(68px,17vw,86px)}
   header nav{font-size:14px;gap:14px;position:relative;left:auto;transform:none}
@@ -27,10 +25,6 @@
   .steps{max-width:740px;width:calc(100% - 32px);margin-top:42px;gap:15px;justify-content:center}
   .step p{color:#757575}
   .games,.characters,.reviews{padding-top:var(--block)}
-  .portal{display:block;position:relative;inset:auto;width:104px;margin-bottom:15px}
-  .portal-0{margin-left:7%}
-  .portal-2{margin-left:auto;margin-right:8%}
-  .portal-1{margin-left:9%;width:91px}
   .games h2{max-width:665px}
   .games h2 br,.characters .lead br,.closing .lead br{display:none}
   .games .lead,.characters .lead,.closing .lead{inset:auto}
@@ -38,7 +32,6 @@
   .game-nav button{width:49px;height:49px}
   .game-nav img{width:40px}
   .deck{position:relative;top:auto;margin-top:28px;zoom:var(--game-unit,.8)}
-  .deck-mask{width:1728px;max-width:none;left:50%;transform:translateX(-50%)}
   .game-card.before,.game-card.before:hover{transform:translate(-415px,135px) rotate(-13deg)}
   .game-card.after,.game-card.after:hover{transform:translate(415px,135px) rotate(13deg)}
   .game-card .small{top:503px;min-height:50px;width:166px;left:148.5px;font-size:21px}
@@ -46,9 +39,9 @@
   .roster{margin-top:37px;width:min(96%,720px);height:auto;aspect-ratio:3}
   .tag{font-size:clamp(9px,2.4vw,13px);padding:4px 7px;min-width:0;height:auto;border-radius:6px;gap:4px}
   .tag i{width:6px;height:6px}
-  .tag-0{left:10%;top:4%}
-  .tag-1{left:34%;top:78%}
-  .tag-2{left:72%;top:6%}
+  .tag-0{left:10%;top:-10%}
+  .tag-1{left:34%;top:94%}
+  .tag-2{left:72%;top:-10%}
   .roster-nav{top:auto;margin:24px auto 0;width:min(290px,86%)}
   .roster-nav>button{width:46px;height:46px}
   .pages button{width:22px}
@@ -64,6 +57,7 @@
   .friend-nav{padding:10px;gap:8px}
   .friend-nav button{font-size:clamp(14px,3.55vw,19px);line-height:1.08;min-height:clamp(95px,22vw,138px);padding:0 7px;border-radius:16px;color:#929292}
   .friend-nav button br{display:none}
+  .friend-nav .pointer.demo-hand{top:73%;left:18%;scale:.68}
   .friend-picture{flex:none;aspect-ratio:583/428}
   .review-stack{width:calc(100% - 32px);max-width:600px;height:342px}
   .review{top:34px;height:calc(100% - 34px);display:flex;flex-direction:column;padding:22px}
@@ -86,7 +80,6 @@
   .closing .upload{width:198px;font-size:19px;height:49px;gap:10px;margin-top:26px}
   .closing .upload img{width:20px;height:20px}
   .closing-bg{inset:30px 0 0}
-  .closing-bg img,.end-field{width:180%;left:-40%}
   footer{height:auto;min-height:285px;padding:42px var(--pad) 18vw;display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:30px}
   footer p,footer nav,.socials{position:relative;inset:auto}
   footer p{font-size:clamp(18px,4.7vw,27px);line-height:1.1}
@@ -121,7 +114,6 @@
 }
 @media(max-width:899px){
   .hero .actions{inset:auto;position:relative;margin:0 auto}
-  .hero-field{width:125%;left:-12.5%;height:100%;opacity:.92}
   .hero .intro-title{font-size:clamp(23px,7.85vw,58px);padding-inline:10px}
   .hero .actions .button{font-size:clamp(13px,3.55vw,18px)}
   .step{zoom:var(--demo-unit,1);flex-shrink:0}

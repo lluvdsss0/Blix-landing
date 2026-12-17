@@ -9,7 +9,7 @@
 .game-nav button:hover img{opacity:1;transform:scale(1.13) translateY(-2px)}
 .deck{position:absolute;top:402px;left:0;width:100%;height:602px;isolation:isolate;touch-action:pan-y pinch-zoom}
 .game-card{position:absolute;left:calc(50% - 231.5px);top:0;width:463px;height:602px;background:var(--grey);border-radius:34px;
-  transition:transform .79s cubic-bezier(.27,.75,.19,1),opacity .65s;transform-origin:50% 50%}
+  transition:transform .79s cubic-bezier(.27,.75,.19,1),opacity .65s,filter .55s;transform-origin:50% 50%}
 .game-card.before{transform:translate(-420px,179px) rotate(-15deg)}
 .game-card.after{transform:translate(412px,178px) rotate(15deg)}
 .game-card.current{z-index:3;transform:translate(0,0) rotate(0)}
@@ -17,7 +17,14 @@
 .pick-card{position:absolute;inset:0;width:100%;height:54%;border-radius:34px}
 .game-card.before:hover{transform:translate(-434px,158px) rotate(-13deg)}
 .game-card.after:hover{transform:translate(426px,158px) rotate(13deg)}
-.deck-mask{position:absolute;top:152px;z-index:1;pointer-events:none;width:100%;height:689px}
+.game-card:not(.current){filter:blur(1.3px)}
+.deck-mask{
+  position:absolute;inset:-40px 0 -255px;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,#ffffff38 4%,#ffffffc0 32%,#fff 68%);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(transparent 5%,#0007 26%,#000 55%);
+  mask-image:linear-gradient(transparent 5%,#0007 26%,#000 55%);
+}
 .game-top{position:absolute;top:16px;left:29px;display:flex;align-items:center;gap:7px}
 .game-top h3{font-weight:600;line-height:30px}
 .game-symbol{display:block;width:43px;height:37px;overflow:hidden;position:relative}
@@ -25,18 +32,6 @@
 .game-media{position:absolute;top:78px;left:27px;width:408px;height:292px}
 .game-card p{position:absolute;top:399px;width:100%;font-size:24px;line-height:29px}
 .game-card .small{position:absolute;top:509px;left:155px;width:153px;height:38px}
-.botany{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#1f1d28}
-.botany img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:grow 5.5s ease-in-out infinite;transform-origin:65% 81%}
-.botany img.botany-shine{mix-blend-mode:screen;animation:grow 5.5s ease-in-out infinite,shine 5.5s ease-in-out infinite}
-@keyframes grow{0%,100%{transform:scale(1)}52%{transform:scale(1.065)}}
-@keyframes shine{
-  0%,6%{opacity:0;clip-path:circle(3% at 12% 65%)}
-  18%{opacity:.82;clip-path:circle(9% at 22% 64%)}
-  40%{opacity:.9;clip-path:circle(11% at 45% 67%)}
-  55%{opacity:.65;clip-path:circle(12% at 63% 73%)}
-  73%{opacity:.58;clip-path:circle(22% at 70% 37%)}
-  93%,100%{opacity:0;clip-path:circle(40% at 70% 37%)}
-}
 .characters{height:1064px}
 .characters h2{top:42px}
 .characters .lead{top:204px}
@@ -44,27 +39,9 @@
 .characters .actions .button{height:45px}
 .characters .actions .white{width:202px;border:1.5px solid #e4e4e4}
 .roster{position:absolute;top:399px;left:150px;width:1428px;height:476px;touch-action:pan-y pinch-zoom}
-.roster-inner,.actor{position:absolute;inset:0;pointer-events:none}
+.roster-inner{position:absolute;inset:0;pointer-events:none}
 .roster-inner.moved{animation:next-cast .71s var(--ease) both}
 @keyframes next-cast{from{transform:translateX(calc(110px * var(--direction)));opacity:0}to{transform:none;opacity:1}}
-.actor{transition:filter .4s,opacity .38s}
-.actor .sprite{animation:companion 4.1s ease-in-out infinite;animation-delay:var(--delay);transition:scale .45s var(--spring)}
-.actor.pet .sprite{animation-name:pet;animation-duration:3.75s}
-.actor.selected .sprite{scale:1.075}
-.roster-inner:has(.selected) .actor:not(.selected){opacity:.45}
-@keyframes companion{
-  0%,66%,100%{transform:none}
-  25%{transform:translateY(-5px) rotate(1.25deg) scale(1.002,1.016)}
-  53%{transform:rotate(-.8deg) scale(1.006,.995)}
-  78%{transform:rotate(-1.3deg) translateY(-4px)}
-}
-@keyframes pet{
-  0%,58%,100%{transform:none}
-  22%{transform:scale(.99,1.016) rotate(-1.4deg)}
-  65%{transform:scale(1.021,.975)}
-  73%{transform:translateY(-17px) rotate(1.75deg)}
-  82%{transform:translateY(0) scale(1.015,.982)}
-}
 .tag{position:absolute;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--grey);border-radius:12px;
   height:42px;padding:0 22px;z-index:1;pointer-events:auto;font-weight:550;transition:transform .33s var(--spring),box-shadow .3s;
   box-shadow:0 1px 5px #10101005}
@@ -102,18 +79,9 @@ dialog[open]{animation:detail-in .36s var(--ease)}
 .friend-nav [aria-pressed=true]{color:#363636}
 .friend-nav button:hover{transform:translateY(-2px);box-shadow:0 5px 13px #10101007}
 .friend-picture{position:relative;flex:1;overflow:hidden}
-.friend-scene{position:absolute;inset:0;display:grid;place-items:center;transform:scale(.94) translateY(23px) rotate(-3deg);opacity:0;
-  transition:transform .41s var(--ease),opacity .3s}
-.friend-scene.show{opacity:1;transform:none;transition:transform .54s var(--spring),opacity .39s ease}
-.friend-scene img{position:absolute;transform-origin:center 85%;width:70.6%;animation:together 3.9s ease-in-out infinite}
-.friend-scene:not(.show) img{animation-play-state:paused}
-.scene-1 img{width:66.9%;animation-name:explore}
-.scene-2 img{width:74.07%;animation-name:win}
-.scene-3 img{width:73.75%;animation-name:hatch}
-@keyframes together{0%,100%{transform:none}33%{transform:translateY(-7px) rotate(2deg)}72%{transform:rotate(-1.5deg)}}
-@keyframes explore{0%,100%{transform:none}33%{transform:translate(-4px,-5px) rotate(-2.5deg)}70%{transform:rotate(2deg) scale(1.04)}}
-@keyframes win{0%,62%,100%{transform:none}24%{transform:translateY(-7px) rotate(1.7deg)}73%{transform:scale(1.02,.985)}82%{transform:translateY(-16px) rotate(-1deg)}}
-@keyframes hatch{0%,100%{transform:none}35%{transform:scale(1.045) rotate(-1.6deg)}60%{transform:rotate(1.5deg)}72%{transform:scale(1.018)}}
+.friend-scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;
+  transition:opacity .16s ease-out}
+.friend-scene.show{opacity:1;transition:opacity .22s ease-in}
 .reviews{height:535px}
 .review-stack{position:absolute;top:129px;width:946px;height:343px;left:391px;z-index:2;cursor:pointer;isolation:isolate;touch-action:pan-y pinch-zoom}
 .back-one,.back-two{position:absolute;width:100%;height:21px;border-radius:11px;top:27px;background:#e4e4e4}
@@ -141,9 +109,6 @@ dialog[open]{animation:detail-in .36s var(--ease)}
 .author small{display:block;font-size:18px;color:#bcbcbc;line-height:24px}
 .closing{height:643px}
 .closing-bg{position:absolute;inset:0 0 20px;overflow:clip;pointer-events:none}
-.last-light,.end-field,.last-mask{height:100%}
-.last-light{animation:final-light 8s ease-in-out infinite alternate}
-@keyframes final-light{from{transform:scale(1.015)}50%{transform:scale(1.14) translate(-4%,4%)}to{transform:scale(1.12) translate(4%,1%)}}
 .closing h2{top:193px}
 .closing .lead{top:348px;line-height:42px}
 .closing .upload{position:absolute;top:471px;left:50%;margin-left:-143.7px;width:287.4px;height:56.27px;gap:16px;font-size:28px}

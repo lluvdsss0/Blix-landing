@@ -1,6 +1,9 @@
 import React, {useEffect, useRef, useState} from 'react'
-import {appURL,features,games,groups,reviews,social} from './content'
-import {asset,Heading,Lines,Sprite,Upload,noMotion,useSwipe,useVisible} from './common'
+import {appURL,features,games,groups,reviews,social,fieldColor} from './content'
+import {asset,Heading,Lines,Sprite,Upload,Pointer,useSwipe,useVisible} from './common'
+import {FriendsArt} from './FriendsArt'
+import {Cast} from './Cast'
+import {Bloom} from './Bloom'
 import {Battle,Chart,Steps} from './Demos'
 import {Field,Portal,Trails,useStory} from './motion'
 
@@ -8,8 +11,6 @@ const wrap=n=>(n%3+3)%3
 
 function Hero({onSelect}){
   return <section className="hero" id="home">
-    <img alt="" className="sky" src={asset('sky.svg')}/>
-    <img alt="" className="light" src={asset('light.svg')}/>
     <Field name="hero"/>
     <header>
       <a href="#home" aria-label="Blix" className="logo"><img alt="blix" src={asset('blix.svg')}/></a>
@@ -23,7 +24,9 @@ function Hero({onSelect}){
     </div>
     <div className="launch" aria-label="Выбери мини-игру">
       {games.map((g,i)=><a key={g.id} aria-label={'К мини-игре «'+g.title+'»'} href="#games"
-        className="launch-icon" onClick={()=>onSelect(i)}><img alt="" src={asset(g.id+'.svg')}/></a>)}
+        className="launch-icon" onClick={()=>onSelect(i)}>
+        <img alt="" src={asset(g.id+'.svg')}/>
+      </a>)}
     </div>
   </section>
 }
@@ -52,14 +55,14 @@ function Games({index,setIndex}){
           aria-label={title} aria-current={current?'true':undefined}>
           <div className="game-top"><span className="game-symbol"><img src={asset(id+'-dark.svg')} alt=""/></span><h3>{title}</h3></div>
           <div className="game-media">
-            {i===0?<Chart active={current}/>:i===1?<Battle active={current}/>:<div className="botany"><img alt="Кристаллы питают растение" src={asset('bloom.webp')}/><img alt="" className="botany-shine" src={asset('bloom.webp')}/></div>}
+            {i===0?<Chart active={current}/>:i===1?<Battle active={current}/>:<Bloom active={current}/>}
           </div>
           <p><Lines lines={copy}/></p>
           <a className="button small" href={appURL} tabIndex={current?0:-1}>Загрузить</a>
           {!current && <button className="pick-card" tabIndex={-1} aria-label={'Выбрать «'+title+'»'} onClick={()=>setIndex(i)}/>}
         </article>
       })}
-      <img className="deck-mask" src={asset('deck-mask.svg')} alt=""/>
+      <div className="deck-mask" aria-hidden="true"/>
     </div>
   </section>
 }
@@ -78,9 +81,7 @@ function Characters(){
     <div className="actions"><button className="button white" onClick={()=>info.current.showModal()}>Узнать больше</button><Upload/></div>
     <div ref={target} className={'roster'+(visible?' running':'')} {...swipe} aria-live="polite">
       <div key={index} className={'roster-inner'+(direction?' moved':'')} style={{'--direction':direction}}>
-        {[0,1,2,3,4,5].map(i=><div key={i} className={'actor '+(i%2?'pet':'person')+(zoom===1+Math.floor(i/2)?' selected':'')}>
-          <Sprite row={index} index={i}/>
-        </div>)}
+        <Cast row={index} selected={zoom}/>
         {groups[index].map(([label,color],i)=><button className={'tag tag-'+i} key={label} style={{'--color':color}}
           aria-pressed={zoom===i+1} onClick={()=>setZoom(zoom===i+1?0:i+1)}><i/>{label}</button>)}
       </div>
@@ -96,7 +97,7 @@ function Characters(){
     <dialog ref={info} onClick={e=>{if(e.target===info.current)info.current.close()}} aria-labelledby="more">
       <div className="detail">
         <h3 id="more">Как меняется спутник?</h3>
-        <div className="dialog-art"><img alt="" src={asset('group'+index+'.webp')}/></div>
+        <div className="dialog-art"><Cast row={index}/></div>
         <p>Изучай новые темы и открывай образы для своего персонажа. У физика появится призма, у биолога — лупа. Рядом с каждым спутником живёт питомец.</p>
         <div className="dialog-actions"><button className="button white" onClick={()=>info.current.close()}>Закрыть</button><Upload/></div>
       </div>
@@ -107,16 +108,18 @@ function Friends(){
   const [active,setActive]=useState(2)
   const target=useRef(null),onScreen=useVisible(target)
   return <section className="friends" id="friends">
+    <Portal index={4}/>
     <Heading>{['Кажется, пора','позвать друзей']}</Heading>
     <a className="button try" href={appURL}>Попробовать</a>
     <div className="friend-row" ref={target}>
       <div className="friend-nav" role="group" aria-label="Играй с друзьями">
         {features.map((lines,i)=><button key={i} aria-label={lines.join(' ')} onPointerEnter={()=>setActive(i)} onClick={()=>setActive(i)}
-          onFocus={()=>setActive(i)} aria-pressed={active===i}><Lines lines={lines}/></button>)}
+          onFocus={()=>setActive(i)} aria-pressed={active===i}><Lines lines={lines}/>{active===i&&onScreen&&<Pointer index={5} part="demo-hand"/>}</button>)}
       </div>
       <div className={'friend-picture'+(onScreen?' running':'')}>
-        {features.map((lines,i)=><div key={i} className={'friend-scene scene-'+i+(active===i?' show':'')} aria-hidden={active!==i}>
-          <img alt={lines.join(' ')} src={asset('friends'+i+'.svg')}/>
+        {features.map((lines,i)=><div key={i} aria-hidden={i!==active}
+          className={'friend-scene'+(i===active?' show':'')}>
+          <FriendsArt index={i} label={lines.join(' ')} playing={i===active}/>
         </div>)}
       </div>
     </div>
@@ -168,7 +171,7 @@ function Reviews(){
         className={'review '+(i===index?'reading':i===previous?'leaving':'waiting')}
         aria-hidden={i!==index} style={{'--dir':direction}}>
         <div className="rating">
-          <div className="badge"><i/>{item.field}</div>
+          <div className="badge" style={{'--color':fieldColor(item.field)}}><i/>{item.field}</div>
           <div className={'review-pic pic-'+i}>
             {i===0?<img src={asset('winner.svg')} alt=""/>:<Sprite row={i===1?1:0} index={i===1?0:1}/>}
           </div>
@@ -182,10 +185,9 @@ function Reviews(){
 }
 function Closing(){
   return <section className="closing">
+    <Portal index={5}/>
     <div className="closing-bg">
-      <img className="last-light" alt="" src={asset('last-light.svg')}/>
       <Field name="end"/>
-      <img className="last-mask" alt="" src={asset('last-mask.svg')}/>
     </div>
     <Heading>{['Начни с любопытства.','Выйди с новым знанием.']}</Heading>
     <p className="lead">Наверняка у тебя уже есть статья, до которой всё<br/> не доходили руки. С неё и начнём.</p>

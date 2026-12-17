@@ -1,0 +1,39 @@
+import React, {useId} from 'react'
+import {asset,pointers} from './common'
+import {routes} from './flight'
+import './portal.css'
+
+// Empty slot measured in the section's own layout, including mobile reflow.
+// Each traveller, label, rim and guest stays in one continuous moving element.
+export function Portal({index}) {
+  return <div aria-hidden="true" className={'port-anchor anchor-'+index} data-dock={index}/>
+}
+
+// Windows on the original art. The inside edge of each portal hides the
+// bottom of the coat (or the back of a sideways visitor) as they peek out.
+const portraits=[
+  ['portal1',465,449,'74 61 360 364','M113 61H311L367 76 351 111Q383 132 391 157L448 207V438H45V186L149 179Q117 157 113 128Z'],
+  ['portal0',465,510,'86 44 380 436','M213 100L224 83 263 41 294 24H463V499H244L228 431Q194 458 154 452L125 436Q131 406 138 386Q108 386 87 359Q52 355 52 327Q50 306 72 293L73 282Q104 269 134 296Q108 263 108 208Q118 117 213 100Z'],
+  ['portal2',465,434,'69 46 336 371','M76 370Q80 342 111 324L135 283 116 265 83 203 75 62H303L319 110 328 138 342 173 357 196 416 199 389 269 374 287 360 295 360 316 346 343 304 381 220 385 163 387 103 382Z'],
+  ['group1',1086,362,'331 8 211 247','M332 0H542V210L530 262H332Z'],
+  ['group2',1086,362,'678 -4 210 246','M683 0H883V255H683Z'],
+  ['group1',1086,362,'699 17 211 247','M703 0H909V270H703Z']
+]
+
+export function Traveler({index:i}){
+  const [tone,name]=pointers[i], [file,w,h,box,clip]=portraits[i]
+  const id='window'+useId().replace(/:/g,'')
+  const direction=i===0?'down':i===1?'side':'up'
+  return <div className={'trail '+tone+' '+direction+(routes[i].side<0?' left-bank':' right-bank')}>
+    <div className="ticket"><span>{name}</span></div>
+    <svg className="tip" viewBox="0 0 17 19" fill="var(--tone)">
+      <path d="M1 1L16 7.5 9.2 10.1 6 17Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" paintOrder="stroke"/>
+    </svg>
+    <div className="port-window">
+      <svg className="visitor" viewBox={box} preserveAspectRatio="xMidYMax meet">
+        <defs><clipPath id={id}><path d={clip}/></clipPath></defs>
+        <image width={w} height={h} href={asset(file+'.webp')} clipPath={'url(#'+id+')'}/>
+      </svg>
+    </div>
+  </div>
+}

@@ -2,13 +2,17 @@ import {readFileSync, readdirSync, writeFileSync, mkdirSync} from 'node:fs'
 import {join, extname, dirname} from 'node:path'
 import {build} from 'esbuild'
 
-const output = process.argv[2] || 'Blix.html'
+const pages = process.argv[2] === '--pages'
+const output = pages ? 'index.html' : process.argv[2] || 'Blix.html'
 const types={'.mp4':'video/mp4','.svg':'image/svg+xml','.webp':'image/webp','.woff2':'font/woff2'}
 const media={}
+// The masked exports are kept in the source archive, but the page only
+// needs the clean originals and the new procedural dot pattern.
+const sourceOnly=/^(?:friends[0-3]|deck-mask|sky|light|last-light|last-mask|blue|ink|lime)\.svg$/
 for(const name of readdirSync('public/assets')){
   const type=types[extname(name)]
-  if(!type)continue
-  media[name]='data:'+type+';base64,'+readFileSync(join('public/assets',name)).toString('base64')
+  if(!type||sourceOnly.test(name))continue
+  media[name]=pages?'./public/assets/'+name:'data:'+type+';base64,'+readFileSync(join('public/assets',name)).toString('base64')
 }
 const cssFiles=readdirSync('dist/client/assets').filter(name=>name.endsWith('.css'))
 if(cssFiles.length!==1)throw Error('Сначала выполни npm run build')
@@ -34,7 +38,7 @@ const icon=readFileSync('public/assets/blix-mark.svg','base64')
 const header=readFileSync('index.html','utf8').split('<link rel="icon"')[0]
 const html=header+'<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,'+icon+'">'+
   '<title>Blix — Играй и разбирайся в сложном материале</title><style>'+css+'</style></head>\n'+
-  '<body><div id="root"></div>\n<script>globalThis.blixFiles='+JSON.stringify(media)+';\n'+
+  '<body data-blix-release><div id="root"></div>\n<script>globalThis.blixFiles='+JSON.stringify(media)+';\n'+
   js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>'
 mkdirSync(dirname(output),{recursive:true})
 writeFileSync(output,html)

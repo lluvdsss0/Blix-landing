@@ -32,11 +32,11 @@ export function Heading({children,hero=false}) {
     </React.Fragment>)}
   </H>
 }
-export const pointers = [['blue','Экономист'],['ink','Литератор'],['lime','Биолог']]
+export const pointers = [['blue','Экономист'],['ink','Литератор'],['lime','Биолог'],['teal','Астроном'],['coral','Историк'],['violet','Художник']]
 export function Pointer({index,part=''}) {
   const [tone,name]=pointers[index]
   return <div className={'pointer '+tone+' '+part} aria-hidden="true">
-    <img alt="" src={asset(tone+'.svg')}/><span>{name}</span>
+    <svg width="12" height="13" viewBox="0 0 12 13" fill="var(--tone)"><path d="M4.4 12.5 0 0l11.8 5-4.9 2.3z"/></svg><span>{name}</span>
   </div>
 }
 export function useSwipe(callback){
@@ -62,10 +62,13 @@ const partitions=[
   [[[190,0],[190,179],[182,217],[193,241],[193,362]],[[344,0],[344,362]],
    [[538,0],[538,362]],[[682,0],[682,362]],[[883,0],[883,362]]]
 ]
-const origins=[[98,262,431,600,772,966],[105,261,425,606,797,990],[106,255,427,611,792,975]]
-export function Sprite({row=0,index,className=''}) {
+export const origins=[[98,262,431,600,772,966],[105,261,425,606,797,990],[106,255,427,611,792,975]]
+export function spritePoints(row,index){
   const edges=partitions[row]
-  const pts=[...(edges[index-1]||[[0,0],[0,362]]),...(edges[index]||[[1086,0],[1086,362]]).slice().reverse()]
+  return [...(edges[index-1]||[[0,0],[0,362]]),...(edges[index]||[[1086,0],[1086,362]]).slice().reverse()]
+}
+export function Sprite({row=0,index,className=''}) {
+  const pts=spritePoints(row,index)
   const clip='polygon('+pts.map(([x,y])=>x/10.86+'% '+y/3.62+'%').join(',')+')'
   return <img draggable="false" alt="" className={'sprite '+className} src={asset('group'+row+'.webp')}
     style={{clipPath:clip,transformOrigin:origins[row][index]/10.86+'% 92%', '--delay':(-index*0.47)+'s'}}/>
