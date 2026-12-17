@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {asset,Lines,Pointer,useVisible,Upload,noMotion} from './common'
+import {asset,Lines,useVisible,noMotion} from './common'
 import {steps,questions,copyPrompt,appURL} from './content'
 import {Portal} from './Portal'
 import {Result} from './Result'
@@ -11,13 +11,37 @@ export function Battle({active=true}){
   const [unavailable,setUnavailable]=useState(false)
   useEffect(()=>{
     const video=media.current
+    const replay=video.closest('.replay')
+    const rate=1.17
+    video.playbackRate=rate
+    // Keep the tap and both answers on the movie clock through buffering,
+    // loop boundaries, background tabs and delayed mobile playback.
+    const sync=()=>{
+      if(!replay||noMotion.matches||!Number.isFinite(video.duration))return
+      replay.style.setProperty('--duel',video.duration/rate+'s')
+      const timestamp=video.currentTime*1000/rate
+      const paused=video.paused||video.readyState<3
+      for(const node of replay.querySelectorAll('.answer,.demo-hand')){
+        node.style.animationPlayState=paused?'paused':'running'
+        for(const animation of node.getAnimations()){
+          if(animation.animationName && Math.abs(animation.currentTime-timestamp)>40)
+            animation.currentTime=timestamp
+        }
+      }
+    }
+    const events=['playing','pause','waiting','timeupdate','loadedmetadata','seeked']
+    if(replay)for(const event of events)video.addEventListener(event,sync)
     const update=()=>{
       if(active && visible && !noMotion.matches)video.play().catch(e=>{if(e.name!=='AbortError')setUnavailable(true)})
       else video.pause()
     }
     update()
     noMotion.addEventListener('change',update)
-    return ()=>{video.pause();noMotion.removeEventListener('change',update)}
+    return ()=>{
+      for(const event of events)video.removeEventListener(event,sync)
+      video.pause()
+      noMotion.removeEventListener('change',update)
+    }
   },[visible,active])
   return <div className={'battle'+(unavailable?' still':'')}>
     <video muted playsInline loop preload="none" disablePictureInPicture aria-hidden="true" poster={asset('duel.webp')} ref={media} src={asset('dragon.mp4')} onPlaying={()=>setUnavailable(false)} />
@@ -29,13 +53,13 @@ export function Chart({round,active=true}){
   const [phase, setPhase]=useState(0)
   useEffect(()=>{
     if(round!==undefined||!visible||!active||noMotion.matches)return
-    const id=setInterval(()=>setPhase(n=>(n+1)%4),2100)
+    const id=setInterval(()=>setPhase(n=>(n+1)%4),1740)
     return ()=>clearInterval(id)
   },[visible,active,round])
   const position=round??phase
   const up=position%2===1
   return <div className={'chart '+(up?'positive':'negative')} ref={target} aria-hidden="true">
-    {candles.map(([body,wick],i)=><div className="candle" key={i} style={{transform:'translateY('+movements[position][i]/2.92+'%)',transitionDelay:i*16+'ms'}}>
+    {candles.map(([body,wick],i)=><div className="candle" key={i} style={{transform:'translateY('+movements[position][i]/2.92+'%)',transitionDelay:i*13+'ms'}}>
       {[wick,body].map(([x,y,w,h,r],idx)=><i key={idx} style={{left:x/4.08+'%',top:y/2.92+'%',width:w/4.08+'%',height:h/2.92+'%',borderRadius:r/w*100+'% / '+r/h*100+'%'}}/>)}
     </div>)}
     <img alt="" className="chart-grid" src={asset('grid.svg')}/>
@@ -47,29 +71,46 @@ function Quiz(){
   const visible=useVisible(target)
   const [state,setState]=useState({index:0,round:0,step:'rest'})
   useEffect(()=>{
-    if(!visible||noMotion.matches)return
-    let timer
-    function step(index,round,stage){
-      setState({index,round,step:stage})
-      const next=(index+1)%questions.length
-      if(stage==='rest')timer=setTimeout(()=>step(index,round,'swipe'),1450)
-      if(stage==='swipe')timer=setTimeout(()=>step(index,index+1,'score'),350)
-      if(stage==='score')timer=setTimeout(()=>step(index,round,'slide'),1390)
-      if(stage==='slide')timer=setTimeout(()=>step(next,next===0?0:round,'rest'),360)
+    if(!visible)return
+    // The swipe, the arrow and the answer all use the same local clock.
+    // No chain of timeouts to drift during pauses or a fast scroll back.
+    const hand=target.current.querySelector('.demo-hand')
+    let frame,last=''
+    function update(){
+      const animation=hand.getAnimations()[0]
+      if(animation){
+        const {currentIteration,progress}=animation.effect.getComputedTiming()
+        const index=(currentIteration||0)%questions.length
+        const step=progress<.397?'rest':progress<.508?'swipe':progress<.895?'score':'slide'
+        const round=index+(progress>=.508?1:0)
+        if(last!==index+step){
+          last=index+step
+          setState({index,round,step})
+        }
+      }
+      frame=requestAnimationFrame(update)
     }
-    step(0,0,'rest')
-    return ()=>clearTimeout(timer)
+    const resume=()=>{
+      cancelAnimationFrame(frame)
+      if(!noMotion.matches)update()
+    }
+    noMotion.addEventListener('change',resume)
+    resume()
+    return ()=>{
+      cancelAnimationFrame(frame)
+      noMotion.removeEventListener('change',resume)
+    }
   },[visible])
   const {index,round,step}=state
   const [q,a,b,direction,correct]=questions[index]
-  return <div ref={target} className={'quiz '+step+' '+(direction===0?'upper':'lower')+' '+(correct?'right':'wrong')}>
+  return <div ref={target} className={'quiz '+(visible?'playing ':'')+step+' '+(direction===0?'upper':'lower')+' '+(correct?'right':'wrong')}>
     <div key={index} className="quiz-copy">
       <span className="question">{q}</span>
       <span className="answer up-answer">{a}</span>
       <span className="answer down-answer">{b}</span>
     </div>
     <Chart round={round}/>
-    <Pointer index={3} part="demo-hand" key={'hand'+index}/>
+    <i aria-hidden="true" className="demo-hand"/>
   </div>
 }
 function UploadStory(){
@@ -125,7 +166,7 @@ function UploadStory(){
           <span className="uploaded" aria-hidden="true">Файл загружен</span></>}
     </div>
     <div className="file-token" aria-hidden="true">PDF</div>
-    <Pointer index={0} part="demo-hand"/>
+    <i aria-hidden="true" className="demo-hand"/>
   </div>
 }
 function CopyStory(){
@@ -155,7 +196,7 @@ function CopyStory(){
       <img alt="" src={asset('copy.svg')}/>
     </button>
     <div className="toast" aria-hidden={!actual} role="status">{actual||'Скопировано'}</div>
-    <Pointer index={1} part="demo-hand"/>
+    <i aria-hidden="true" className="demo-hand"/>
   </div>
 }
 function Replay(){
@@ -163,7 +204,7 @@ function Replay(){
     <span className="answer">Цена и объём вырастут</span>
     <Battle/>
     <span className="answer">Цена и объём снизятся</span>
-    <Pointer index={4} part="demo-hand"/>
+    <i aria-hidden="true" className="demo-hand"/>
   </div>
 }
 const demos = [UploadStory, Quiz, Result, Replay, CopyStory]

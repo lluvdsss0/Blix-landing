@@ -25,15 +25,15 @@ export function Field({name}){
     function draw(ms){
       const live=visible&&!noMotion.matches&&!document.hidden
       if(live)raf=requestAnimationFrame(draw)
-      const elapsed=Math.min(60,ms-prev)
+      const elapsed=prev?Math.min(60,ms-prev):0
       if(prev&&elapsed<14)return
       prev=ms
       if(dirty)measure()
-      if(live)clock.current+=elapsed*.001
+      if(live&&elapsed>0)clock.current+=elapsed*(footer?.00121:end?.00114:.00118)
       const t=noMotion.matches?0:clock.current
       const px=mx-bounds.x,py=my-bounds.y
       const repel=live&&isFinite(px),reach=Math.min(112,6*step)
-      const response=1-Math.exp(-elapsed*.013)
+      const response=1-Math.exp(-elapsed*.016)
       const mobile=w<740
       ctx.clearRect(0,0,w,h)
       for(const col of columns){

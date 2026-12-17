@@ -33,12 +33,6 @@ export function Heading({children,hero=false}) {
   </H>
 }
 export const pointers = [['blue','Экономист'],['ink','Литератор'],['lime','Биолог'],['teal','Астроном'],['coral','Историк'],['violet','Художник']]
-export function Pointer({index,part=''}) {
-  const [tone,name]=pointers[index]
-  return <div className={'pointer '+tone+' '+part} aria-hidden="true">
-    <svg width="12" height="13" viewBox="0 0 12 13" fill="var(--tone)"><path d="M4.4 12.5 0 0l11.8 5-4.9 2.3z"/></svg><span>{name}</span>
-  </div>
-}
 export function useSwipe(callback){
   const origin=useRef(null)
   return {

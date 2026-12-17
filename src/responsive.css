@@ -28,7 +28,7 @@
   .games h2{max-width:665px}
   .games h2 br,.characters .lead br,.closing .lead br{display:none}
   .games .lead,.characters .lead,.closing .lead{inset:auto}
-  .game-nav{top:auto;margin-top:20px}
+  .game-nav{top:auto;margin-top:20px;justify-content:center}
   .game-nav button{width:49px;height:49px}
   .game-nav img{width:40px}
   .deck{position:relative;top:auto;margin-top:28px;zoom:var(--game-unit,.8)}
@@ -49,6 +49,7 @@
   .detail{padding:24px 18px;gap:16px}
   .detail h3{font-size:23px}
   .detail p{font-size:17px}
+  .dialog-actions{gap:9px;justify-content:center;flex-wrap:wrap}
   .dialog-actions .white{padding:0 14px}
   .friends{padding-top:var(--block)}
   .friends .try{display:flex;top:auto;margin:23px auto 0;left:auto;width:170px;height:46px}
@@ -57,20 +58,19 @@
   .friend-nav{padding:10px;gap:8px}
   .friend-nav button{font-size:clamp(14px,3.55vw,19px);line-height:1.08;min-height:clamp(95px,22vw,138px);padding:0 7px;border-radius:16px;color:#929292}
   .friend-nav button br{display:none}
-  .friend-nav .pointer.demo-hand{top:73%;left:18%;scale:.68}
   .friend-picture{flex:none;aspect-ratio:583/428}
   .review-stack{width:calc(100% - 32px);max-width:600px;height:342px}
   .review{top:34px;height:calc(100% - 34px);display:flex;flex-direction:column;padding:22px}
   .back-one,.back-two{top:17px;height:12px}
   .back-two{top:0}
   .rating,.review blockquote,.author{position:relative;inset:auto;width:auto}
-  .rating{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .rating{display:flex;align-items:center;gap:12px;padding-right:64px}
   .review-pic{position:absolute;margin-top:0;width:58px;height:58px;right:0;top:-7px}
   .review-pic .sprite{width:198px;left:10px}
   .pic-2 .sprite{left:-36px;width:254px;top:-20px}
   .badge{height:27px;font-size:13px;border-radius:9px;padding-inline:9px}
   .badge i{width:7px;height:7px}
-  .stars{width:78px;margin:0}
+  .stars{width:min(78px,32%);margin:0;min-width:0;object-fit:contain}
   .review blockquote{margin-top:33px;font-size:clamp(15px,4vw,18px);line-height:1.27;letter-spacing:0}
   .review blockquote br{display:none}
   .author{margin-top:auto;font-size:16px;line-height:1.2}
@@ -110,6 +110,8 @@
   .actions .button{padding-inline:11px;font-size:13px}
   .stars{display:none}
   .review-stack{height:386px}
+  .review{padding:20px 17px}
+  .review blockquote{margin-top:30px;line-height:1.22}
   .tag{font-size:9px;padding:4px}
 }
 @media(max-width:899px){
@@ -121,4 +123,5 @@
 }
 @media(min-width:535px) and (max-width:899px){
   .hero{min-height:624px}
+  .hero .intro-title{margin-top:clamp(114px,15svh,178px)}
 }

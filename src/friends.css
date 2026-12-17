@@ -1,11 +1,2 @@
 .friend-scene .friends-art{position:absolute;inset:0;width:100%;height:auto;max-height:100%;margin:auto}
 .friend-nav button{position:relative;overflow:hidden}
-.friend-nav .pointer{animation:invite 4.1s var(--ease) infinite;opacity:0}
-.friend-nav .demo-hand{left:58%;top:69%}
-@keyframes invite{
-  0%,8%{opacity:0;transform:translate(59px,26px) scale(.64)}
-  21%,56%{opacity:1;transform:translate(0,0) scale(.8)}
-  26%{opacity:1;transform:scale(.62)}
-  77%,100%{opacity:0;transform:translate(-45px,31px) scale(.74)}
-}
-@media(max-width:899px){.friend-nav .demo-hand{left:20%;top:68%;scale:.8}}

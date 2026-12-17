@@ -1,11 +1,12 @@
 .step:not(.running) *,.roster:not(.running) *,.friend-picture:not(.running) *{animation-play-state:paused!important}
-.demo-hand{z-index:6;transform-origin:top left}
+/* Only a guide. Its top-left corner drives the single travelling SVG. */
+.demo-hand{position:absolute;left:0;top:0;width:12px;height:13px;transform-origin:0 0;visibility:hidden;pointer-events:none}
 .upload-story,.copy-story{position:absolute;inset:0;pointer-events:none}
 .upload-story a,.copy-story button{pointer-events:auto}
-.glass{position:absolute;top:262px;left:60.5px;width:342px;height:103px;z-index:2;animation:depress 7.8s ease-in-out infinite;transition:scale .25s var(--spring)}
+.glass{position:absolute;top:262px;left:60.5px;width:342px;height:103px;z-index:2;animation:depress 6.48s var(--ease) infinite;transition:scale .25s var(--spring)}
 .glass img{width:100%;height:100%}
 .glass:hover{scale:1.04}
-.upload-story .demo-hand{animation:deliver 7.8s var(--ease) infinite}
+.upload-story .demo-hand{animation:deliver 6.48s var(--ease) infinite}
 @keyframes depress{
   0%,20%,27%,100%{transform:none;opacity:1}
   23%{transform:translateY(4px) scale(.93)}
@@ -13,39 +14,42 @@
   91%{transform:none;opacity:1}
 }
 @keyframes deliver{
-  0%,6%{transform:translate(-125px,290px) scale(.78);opacity:0}
-  13%{transform:translate(82px,259px) scale(.79);opacity:1}
-  21%{transform:translate(283px,338px) scale(.7)}
-  23%{transform:translate(283px,338px) scale(.55)}
-  28%,35%{transform:translate(254px,335px) scale(.7)}
-  44%,48%{transform:translate(383px,242px) scale(.54)}
+  0%,6%,94%,100%{transform:translate(101px,349px) scale(.71)}
+  10%{transform:translate(96px,353px) scale(.73)}
+  16%{transform:translate(252px,310px) scale(.77)}
+  20%,27%{transform:translate(283px,338px) scale(.7)}
+  23%{transform:translate(279.4px,340.3px) scale(.55)}
+  33%{transform:translate(254px,329px) scale(.7)}
+  43%{transform:translate(381px,239px) scale(.68)}
+  45%,48%{transform:translate(383px,242px) scale(.54)}
   57%{transform:translate(232px,332px) scale(.64)}
   60%{transform:translate(232px,332px) scale(.5)}
-  68%,75%{transform:translate(313px,407px) scale(.65);opacity:1}
-  88%,100%{transform:translate(460px,375px) scale(.7);opacity:0}
+  68%,78%{transform:translate(313px,407px) scale(.69)}
+  88%{transform:translate(140px,374px) scale(.74)}
 }
 .upload-dialog{position:absolute;top:188px;left:82.5px;width:298px;height:250px;z-index:4;
   display:flex;flex-direction:column;align-items:center;padding:18px;border-radius:22px;background:#fff;
   box-shadow:0 12px 40px #10101016,0 1px 5px #10101008;
-  animation:upload-panel 7.8s var(--ease) infinite;opacity:0;transform-origin:50% 95%}
+  animation:upload-panel 6.48s var(--ease) infinite;opacity:0;transform-origin:50% 95%}
 .upload-dialog strong,.prompt-text strong{font-size:20px;line-height:24px;font-weight:550}
 .file-format{display:flex;width:100%;background:#f3f3f3;border-radius:9px;padding:3px;margin:12px 0 11px;font-size:16px}
 .file-format button{width:50%;padding:5px;border-radius:7px;color:#777}
 .file-format button[aria-pressed=true]{background:white;color:#101010;box-shadow:0 2px 6px #1010100a}
 .file-drop{position:relative;width:100%;height:88px;border-radius:12px;border:1.8px dashed #b5b5b5;display:grid;place-items:center}
-.placeholder,.picked-file{position:absolute;font-size:16px;display:grid;place-items:center;gap:6px;animation:placeholder 7.8s infinite}
+.placeholder,.picked-file{position:absolute;font-size:16px;display:grid;place-items:center;gap:6px;animation:placeholder 6.48s infinite}
 .placeholder img{width:22px;filter:invert(1)}
 .picked-file{animation-name:pick-file;font-weight:500}
 .demo-progress{margin-top:11px;width:100%;height:5px;border-radius:5px;overflow:hidden;background:var(--grey)}
-.demo-progress i{height:100%;display:block;background:var(--accent);transform-origin:left;animation:progress 7.8s ease-in-out infinite}
-.uploaded{font-size:15px;margin-top:8px;animation:uploaded 7.8s infinite}
-.file-token{position:absolute;left:0;top:0;background:#101010;border-radius:7px;color:white;font-size:14px;font-weight:550;padding:9px 14px;opacity:0;z-index:5;animation:carry 7.8s var(--ease) infinite}
+.demo-progress i{height:100%;display:block;background:var(--accent);transform-origin:left;animation:progress 6.48s ease-in-out infinite}
+.uploaded{font-size:15px;margin-top:8px;animation:uploaded 6.48s infinite}
+.file-token{position:absolute;left:0;top:0;background:#101010;border-radius:7px;color:white;font-size:14px;font-weight:550;padding:9px 14px;opacity:0;z-index:5;transform-origin:28px 20px;animation:carry 6.48s var(--ease) infinite}
 @keyframes upload-panel{0%,24%,88%,100%{opacity:0;visibility:hidden;transform:scale(.6) translateY(28px)}33%,80%{visibility:visible;opacity:1;transform:none}}
 @keyframes carry{
-  0%,40%{opacity:0;transform:translate(386px,182px) rotate(10deg)}
-  45%,48%{opacity:1;transform:translate(352px,224px) rotate(-8deg)}
-  57%{opacity:1;transform:translate(204px,309px)}
-  61%,100%{opacity:0;transform:translate(204px,309px) scale(.5)}
+  0%,39%{opacity:0;transform:translate(355px,222px) rotate(5deg) scale(.85)}
+  43%{opacity:1;transform:translate(355px,222px) rotate(5deg)}
+  45%,48%{opacity:1;transform:translate(355px,222px) rotate(-8deg) scale(.96)}
+  57%{opacity:1;transform:translate(204px,312px) rotate(0) scale(1)}
+  61%,100%{opacity:0;transform:translate(204px,312px) scale(.5)}
 }
 @keyframes progress{0%,59%{transform:scaleX(0)}73%,100%{transform:scaleX(1)}}
 @keyframes uploaded{0%,73%{opacity:0;translate:0 4px}76%,100%{opacity:1;translate:0 0}}
@@ -55,8 +59,8 @@
 .quiz,.replay{position:absolute;width:250px;height:295px;left:50%;top:173px;transform:translateX(-50%)}
 .question{position:absolute;top:-29px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:16px}
 .answer{display:grid;place-items:center;width:100%;height:45px;border-radius:16px;background:#d9d9d9;
-  font-size:16px;transition:background .28s,transform .28s,color .28s;white-space:nowrap}
-.quiz-copy{position:absolute;inset:0;animation:swipe-in .4s var(--ease);transition:transform .32s var(--ease),opacity .26s}
+  font-size:16px;transition:background .21s,transform .26s var(--spring),color .21s;white-space:nowrap}
+.quiz-copy{position:absolute;inset:0;animation:swipe-in .31s var(--ease);transition:transform .30s var(--ease),opacity .24s}
 @keyframes swipe-in{from{transform:translateY(15px);opacity:0}}
 .down-answer{position:absolute;bottom:0}
 .upper{--shift:-15px}
@@ -68,18 +72,18 @@
 .upper.score .up-answer,.lower.score .down-answer{background:var(--answer);transform:scale(1.035)}
 .quiz .chart{position:absolute;left:2.4px;top:59.2px;width:245.2px;height:175.48px}
 .chart{position:relative;isolation:isolate;width:100%;height:100%;overflow:hidden;border-radius:6.3% / 8.82%;background:#1f1d28;
-  box-shadow:0 0 11px #ff0016b0;transition:box-shadow .45s}
+  box-shadow:0 0 11px #ff0016b0;transition:box-shadow .37s}
 .chart.positive{box-shadow:0 0 11px #26be65a6}
 .game-media .chart{box-shadow:0 0 16px #ff0016bc}
 .game-media .chart.positive{box-shadow:0 0 16px #31dc84af}
 .candle,.candle i,.chart img{position:absolute}
 .candle,.chart img{inset:0}
 .chart img{width:100%;height:100%}
-.candle{color:#fefefe;transition:transform .56s var(--spring),color .25s}
+.candle{color:#fefefe;transition:transform .455s cubic-bezier(.19,.89,.24,1.12),color .21s}
 .candle i{display:block;background:currentColor}
 .candle:nth-child(12){color:#ff000d}
 .positive .candle:nth-child(12){color:#66eb8e}
-.chart-glow{transition:filter .38s}
+.chart-glow{transition:filter .31s}
 .positive .chart-glow{filter:hue-rotate(133deg)}
 .replay{top:178px;width:247px;display:flex;flex-direction:column;justify-content:space-between;height:287px}
 .battle{width:100%;height:100%;border-radius:30px;overflow:hidden;background:#1f1d28 url('/assets/duel.webp') center/cover}
@@ -87,36 +91,39 @@
 .replay .battle{height:177px}
 .battle.still{animation:battle-pulse 4s infinite ease-in-out}
 @keyframes battle-pulse{50%{background-size:108% auto;filter:saturate(1.25)}}
-.replay .answer:first-child{animation:replay-green 13.83s linear infinite}
-.replay .answer:last-child{animation:replay-red 13.83s linear infinite}
-@keyframes replay-green{0%,5%,24%,38%,44%,100%{background:#d9d9d9}8%,19%,40%,42%{background:#a2ee6d}}
-@keyframes replay-red{0%,25%,35%,100%{background:#d9d9d9}28%,32%{background:#ff646e}}
+.replay .answer:first-child{animation:replay-green var(--duel,11.82s) linear infinite}
+.replay .answer:last-of-type{animation:replay-red var(--duel,11.82s) linear infinite}
+@keyframes replay-green{0%,7%,24%,39%,44%,100%{background:#d9d9d9}8%,19%,40%,42%{background:#a2ee6d}}
+@keyframes replay-red{0%,27%,35%,100%{background:#d9d9d9}28%,32%{background:#ff646e}}
 .callout{position:absolute;left:103.5px;top:237px;width:256px;height:88px;display:grid;place-items:center;
-  font-size:16px;background:#fbfbfb;border-radius:16px;animation:callout 7.6s ease infinite}
+  font-size:16px;background:#fbfbfb;border-radius:16px;animation:callout 6.15s ease infinite}
 .copy-icon{position:absolute;left:204.5px;top:341px;width:54px;height:54px;pointer-events:auto;z-index:2;
-  transition:scale .27s var(--spring);animation:copy-button 7.6s var(--spring) infinite}
+  transition:scale .27s var(--spring);animation:copy-button 6.15s var(--spring) infinite}
 .copy-icon:hover{scale:1.16}
-.copy-story .demo-hand{animation:copy-run 7.6s var(--ease) infinite}
+.copy-story .demo-hand{animation:copy-run 6.15s var(--ease) infinite}
 .prompt-text{position:absolute;top:172px;left:79.5px;width:304px;padding:16px 21px 19px;text-align:left;
   font-size:17px;line-height:1.2;background:white;box-shadow:0 9px 26px #1010100d;border-radius:18px;
-  opacity:0;animation:open-prompt 7.6s var(--ease) infinite}
+  opacity:0;animation:open-prompt 6.15s var(--ease) infinite}
 .prompt-text strong{display:block;font-size:19px;margin-bottom:8px}
 .toast{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;bottom:35px;background:var(--ink);color:white;padding:9px 17px;font-size:17px;border-radius:12px;
-  animation:show-toast 7.6s var(--ease) infinite;opacity:0}
+  animation:show-toast 6.15s var(--ease) infinite;opacity:0}
 @keyframes callout{0%,26%,86%,100%{opacity:1;transform:none}30%,78%{opacity:0;transform:scale(.94)}}
 @keyframes copy-button{0%,21%,27%,83%,100%{transform:none}24%{transform:scale(.75)}34%,76%{transform:translateY(35px)}}
 @keyframes copy-run{
-  0%,6%{opacity:0;transform:translate(460px,377px) scale(.6)}
-  14%{opacity:1;transform:translate(289px,391px) scale(.69)}
-  22%,27%{transform:translate(230px,368px) scale(.58)}
-  24%{transform:translate(230px,368px) scale(.45)}
-  38%{opacity:1;transform:translate(313px,426px) scale(.62)}
-  50%,100%{opacity:0;transform:translate(471px,461px) scale(.63)}
+  0%,7%,92%,100%{transform:translate(340px,309px) scale(.67)}
+  11%{transform:translate(345px,307px) scale(.7)}
+  16%{transform:translate(279px,358px) scale(.72)}
+  21%,27%{transform:translate(231.5px,368px) scale(.62)}
+  24%{transform:translate(231.5px,368px) scale(.47)}
+  34%{transform:translate(231.5px,403px) scale(.68)}
+  42%,66%{transform:translate(293px,451px) scale(.7)}
+  77%{transform:translate(359px,346px) scale(.73)}
 }
 @keyframes open-prompt{0%,26%,85%,100%{opacity:0;transform:translateY(10px) scale(.96)}35%,77%{opacity:1;transform:none}}
 @keyframes show-toast{0%,33%,75%,100%{opacity:0;translate:0 9px}41%,68%{opacity:1;translate:0 0}}
 .copy-story.manual .prompt-text,.copy-story.manual .toast{animation:none;opacity:1;pointer-events:auto;user-select:text}
-.copy-story.manual .callout,.copy-story.manual .demo-hand{display:none}
+.copy-story.manual .callout{display:none}
+.copy-story.manual .demo-hand,.upload-story.interactive .demo-hand{animation-play-state:paused}
 .copy-story.manual .copy-icon{animation:none;transform:translateY(35px)}
 
 .upload-dialog{pointer-events:auto}
@@ -127,36 +134,35 @@
 .upload-story.interactive .upload-dialog{
   display:flex!important;visibility:visible;opacity:1;animation:none;top:157px;left:53px;width:357px;height:313px;
 }
-.upload-story.interactive :is(.demo-hand,.file-token,.glass){display:none}
+.upload-story.interactive :is(.file-token,.glass){display:none}
 .upload-story textarea{width:100%;height:88px;border-radius:12px;border:1px solid #ccc;padding:10px 12px;resize:none;font:17px/1.26 'Inter Tight',sans-serif}
 .local-hint{margin:11px 0;color:#606060;font-size:15px;line-height:18px;max-width:235px}
 .sample-actions{display:flex;gap:12px;align-items:center;margin-top:auto}
 .sample-actions>*{display:block;font:500 17px 'Inter Tight',sans-serif;padding:9px 16px;border-radius:10px;background:var(--grey)}
 .sample-actions a{background:#101010;color:white}
-@media(hover:hover){
-  .copy-story:has(.copy-icon:hover) .copy-icon{animation-play-state:paused}
-}
+
 
 /* These pointers press the answer at the same instant as its feedback. */
-.quiz{--pick:264px;--pull:176px}
-.quiz.upper{--pick:26px;--pull:111px}
-.quiz .demo-hand{animation:pick-answer 3.55s cubic-bezier(.36,.03,.18,1) both}
+.quiz{--pick:272px;--pull:179px}
+.quiz.upper{--pick:21px;--pull:111px}
+.quiz .demo-hand{animation:pick-answer 3s cubic-bezier(.36,.03,.18,1) infinite}
+.quiz:not(.playing) .demo-hand{animation-play-state:paused}
 @keyframes pick-answer{
-  0%,13%{opacity:0;transform:translate(260px,155px) scale(.5)}
-  25%{opacity:1;transform:translate(190px,146px) scale(.75)}
-  40%{transform:translate(183px,var(--pull)) scale(.7)}
-  48%{transform:translate(190px,var(--pick)) scale(.73)}
-  51%{transform:translate(190px,var(--pick)) scale(.56)}
-  56%,67%{opacity:1;transform:translate(190px,var(--pick)) scale(.7)}
-  79%,100%{opacity:0;transform:translate(255px,var(--pick)) scale(.6)}
+  0%,18%,86%,100%{transform:translate(224px,211px) scale(.67)}
+  30%{transform:translate(175px,145px) scale(.74)}
+  39%{transform:translate(183px,var(--pull)) scale(.7)}
+  48%{transform:translate(205px,calc(var(--pick) + var(--shift))) scale(.71)}
+  50.8%{transform:translate(205px,calc(var(--pick) + var(--shift))) scale(.54)}
+  60%,67%{transform:translate(208px,var(--pick)) scale(.71)}
+  76%{transform:translate(229px,var(--pull)) scale(.7)}
 }
-.replay .demo-hand{animation:battle-choice 13.83s var(--ease) infinite}
+.replay .demo-hand{animation:battle-choice var(--duel,11.82s) var(--ease) infinite}
 @keyframes battle-choice{
-  0%,2%,17%,21%,34%,35%,47%,100%{opacity:0;transform:translate(284px,158px) scale(.55)}
-  5%,10%,37%,42%{opacity:1;transform:translate(193px,31px) scale(.7)}
-  7%,39%{opacity:1;transform:translate(193px,31px) scale(.54)}
-  25%,30%{opacity:1;transform:translate(189px,267px) scale(.72)}
-  27%{opacity:1;transform:translate(189px,267px) scale(.54)}
+  0%,2%,17%,21%,34%,35%,47%,100%{transform:translate(216px,149px) scale(.69)}
+  5%,10%,37%,42%{transform:translate(204px,31px) scale(.72)}
+  7%,39%{transform:translate(204px,31px) scale(.54)}
+  25%,30%{transform:translate(203px,267px) scale(.73)}
+  27%{transform:translate(203px,267px) scale(.54)}
 }
 .result{position:absolute;left:44px;top:197px;width:376px;height:272px;text-align:left;pointer-events:none}
 .result .piece,.result-cut img{position:absolute}
@@ -169,18 +175,14 @@
 .counter[data-total="44"]{width:58px;text-align:center;left:277px;top:55px;font-size:18px}
 .counter span{display:block;height:1.15em}
 .counter>div{transform:translateY(calc(-100% + 1.15em))}
-.result.counting .demo-hand{animation:review-score 6.6s var(--ease) infinite}
+.result .demo-hand{transform:translate(337px,115px) scale(.67)}
+.result.counting .demo-hand{animation:review-score 5.53s var(--ease) infinite}
 @keyframes review-score{
-  0%,21%{opacity:0;transform:translate(405px,10px) scale(.51)}
-  28%,35%{opacity:1;transform:translate(321px,84px) scale(.69)}
+  0%,18%,83%,100%{transform:translate(337px,115px) scale(.67)}
+  25%,35%{transform:translate(321px,84px) scale(.69)}
   30%{transform:translate(321px,84px) scale(.53)}
   44%{transform:translate(234px,208px) scale(.72)}
   50%,58%{transform:translate(185px,241px) scale(.7)}
   53%{transform:translate(185px,241px) scale(.55)}
-  64%{opacity:1;transform:translate(222px,248px) scale(.7)}
-  72%,100%{opacity:0;transform:translate(402px,219px) scale(.6)}
+  68%{transform:translate(294px,213px) scale(.72)}
 }
-/* The coloured labels are already following the reader along each edge.
-   Within a demo only the tap itself is shown. */
-.pointer.demo-hand span{display:none}
-.demo-hand svg{scale:1.55;transform-origin:0 0;filter:drop-shadow(0 1px 1px #fff)}

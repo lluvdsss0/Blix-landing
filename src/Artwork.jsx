@@ -28,7 +28,6 @@ export function Artwork({art,label,part,selected=0,playing=true}){
     if(!playing){
       // Warm the next illustration, but keep the last rendered frame in
       // place for the short dissolve. Inactive scenes have no frame loop.
-      clock.current=0
       load(art.file).catch(()=>{})
       return
     }
@@ -42,7 +41,7 @@ export function Artwork({art,label,part,selected=0,playing=true}){
       if(last!==null && ms-last<14)return
       const dt=last===null?0:Math.min(65,ms-last)
       last=ms
-      clock.current+=dt
+      clock.current+=dt*(part==='lineup'?1.17:1.205)
       ctx.setTransform(el.width/width,0,0,el.height/height,0,0)
       ctx.clearRect(0,0,width,height)
       render(ctx,noMotion.matches?0:clock.current,picked.current,dt)
@@ -70,7 +69,7 @@ export function Artwork({art,label,part,selected=0,playing=true}){
       document.removeEventListener('visibilitychange',resume)
       noMotion.removeEventListener('change',resume)
     }
-  },[active,art,playing])
+  },[active,art,playing,part])
   const width=art.width||art.w,height=art.height||art.h
   return <div ref={ref} className={'illustration '+part} role="img" aria-label={label}
     style={{aspectRatio:width+'/'+height}}>

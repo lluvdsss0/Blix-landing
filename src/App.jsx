@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {appURL,features,games,groups,reviews,social,fieldColor} from './content'
-import {asset,Heading,Lines,Sprite,Upload,Pointer,useSwipe,useVisible} from './common'
+import {asset,Heading,Lines,Sprite,Upload,useSwipe,useVisible} from './common'
 import {FriendsArt} from './FriendsArt'
 import {Cast} from './Cast'
 import {Bloom} from './Bloom'
@@ -114,7 +114,7 @@ function Friends(){
     <div className="friend-row" ref={target}>
       <div className="friend-nav" role="group" aria-label="Играй с друзьями">
         {features.map((lines,i)=><button key={i} aria-label={lines.join(' ')} onPointerEnter={()=>setActive(i)} onClick={()=>setActive(i)}
-          onFocus={()=>setActive(i)} aria-pressed={active===i}><Lines lines={lines}/>{active===i&&onScreen&&<Pointer index={5} part="demo-hand"/>}</button>)}
+          onFocus={()=>setActive(i)} aria-pressed={active===i}><Lines lines={lines}/></button>)}
       </div>
       <div className={'friend-picture'+(onScreen?' running':'')}>
         {features.map((lines,i)=><div key={i} aria-hidden={i!==active}

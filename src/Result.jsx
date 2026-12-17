@@ -1,5 +1,5 @@
 import React,{useLayoutEffect,useRef} from 'react'
-import {asset,Pointer,noMotion,useVisible} from './common'
+import {asset,noMotion,useVisible} from './common'
 
 // Keep the exported lettering. Each crop gets its own pivot and flight path.
 function Cut({src,x,y,w,h}){
@@ -17,7 +17,7 @@ const flights=[
   [137,-57,20],[81,37,8],[42,-29,-14],[-93,56,-23],[117,45,7],
   [-148,50,-6],[213,55,13],[-167,61,-14]
 ]
-const duration=6600
+const duration=5530
 export function Result(){
   const target=useRef(null),visible=useVisible(target)
   useLayoutEffect(()=>{
@@ -36,12 +36,12 @@ export function Result(){
       if(noMotion.matches)return
       node.querySelectorAll('.piece').forEach((el,i)=>{
         const [x,y,a]=flights[i]
-        const enter=i*.033,exit=.879-i*.0145
+        const enter=i*.0305,exit=.879-i*.013
         const home={transform:'none',opacity:1}
         play(el,[
           {offset:enter,opacity:0,transform:'translate('+x+'px,'+y+'px) rotate('+a+'deg) scale(.5)',easing:'cubic-bezier(.15,.83,.3,1)'},
-          {offset:enter+.055,opacity:1,transform:'translate('+-x*.035+'px,'+-y*.04+'px) scale(1.045)',easing:'ease-out'},
-          {offset:enter+.087,...home},
+          {offset:enter+.053,opacity:1,transform:'translate('+-x*.035+'px,'+-y*.04+'px) scale(1.045)',easing:'ease-out'},
+          {offset:enter+.098,...home},
           {offset:exit,...home,easing:'ease-in'},
           {offset:exit+.025,opacity:1,transform:'scale(1.06)',easing:'cubic-bezier(.52,.01,.83,.47)'},
           {offset:exit+.116,opacity:0,transform:'translate('+(x*1.65)+'px,'+(i%2?-1:1)*(y+158)+'px) rotate('+(a*2.7)+'deg) scale(.58)'}
@@ -77,6 +77,6 @@ export function Result(){
     <Cut src={2} x={18} y={160} w={275} h={27}/>
     <Cut src={3} x={18} y={191} w={221} h={31}/>
     <Cut src={4} x={18} y={223} w={185} h={29}/>
-    <Pointer index={2} part="demo-hand"/>
+    <i className="demo-hand" aria-hidden="true"/>
   </div>
 }
