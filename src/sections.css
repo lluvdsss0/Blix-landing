@@ -76,7 +76,7 @@
 .closing .lead{top:348px;line-height:42px}
 .closing .upload{position:absolute;top:471px;left:50%;margin-left:-143.7px;width:287.4px;height:56.27px;gap:16px;font-size:28px}
 .closing .upload img{width:26px;height:26px}
-footer{height:484px;background:var(--ink);color:var(--paper);text-align:left;overflow:hidden}
+footer{height:470px;background:var(--ink);color:var(--paper);text-align:left;overflow:hidden}
 footer p{position:absolute;top:48px;left:150px;line-height:35px;font-size:32px;color:#b7b7b7;letter-spacing:.01em}
 footer nav{position:absolute;top:51px;left:995px;display:grid;gap:16px;font-size:20px;letter-spacing:.01em}
 .socials{position:absolute;left:1350px;top:51px;font-size:20px;letter-spacing:.01em}
@@ -86,9 +86,10 @@ footer nav{position:absolute;top:51px;left:995px;display:grid;gap:16px;font-size
 .socials a:first-child{width:87px}
 .socials a:last-child{width:135px}
 .socials img{width:22px;height:22px}
-.brand-bottom{position:absolute;bottom:25px;left:0;width:100%;height:310px;display:grid;place-items:center}
-.brand-bottom>img{height:100%;width:auto;max-height:100%;position:absolute;object-fit:contain}
-.brand-bottom .footer-field{inset:-10% 0 auto;width:100%;height:118%;mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent)}
+/* The footer edge cuts through the bowls, leaving the dot of the i intact. */
+.brand-bottom{position:absolute;inset:auto 0 0;height:290px}
+.brand-bottom>img{position:absolute;inset:0 auto auto 0;width:100%;height:auto}
+.brand-bottom .footer-field{inset:-28% 0 auto;height:155%;opacity:.48;mask-image:linear-gradient(transparent,#000 28%)}
 .deck,.steps,.lineups,.review-stack{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .deck,.lineups{cursor:grab}
 [data-grab],[data-grab] *{cursor:grabbing!important}

@@ -68,14 +68,14 @@
   .closing .upload{width:239px;font-size:19px;height:49px;gap:10px;margin-top:26px}
   .closing .upload img{width:20px;height:20px}
   .closing-bg{inset:30px 0 0}
-  footer{height:auto;padding:30px var(--pad) calc(min(31vw,212px) + 40px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:24px}
+  footer{height:auto;padding:30px var(--pad) calc(16.8vw + 26px);display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:24px}
   footer p,footer nav,.socials{position:relative;inset:auto}
   footer p{font-size:clamp(18px,4.7vw,27px);line-height:1.1}
   footer nav{gap:20px}
   .socials{font-size:16px;grid-column:span 2}
   .socials>div{margin-top:9px}
   .socials a{height:34px}
-  .brand-bottom{height:min(31vw,212px);bottom:calc(14px + env(safe-area-inset-bottom))}
+  .brand-bottom{height:16.8vw}
 }
 @media(max-width:665px){
   .hero .actions{padding-inline:6px;flex-wrap:nowrap;gap:11px}

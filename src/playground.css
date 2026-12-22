@@ -18,7 +18,7 @@ html:has(.playground[open]){overflow:hidden}
 .play-intro .button{position:relative;font-size:max(13px,calc(var(--u)*17));min-height:max(32px,calc(var(--u)*40));
   padding-inline:max(15px,calc(var(--u)*20));border-radius:max(9px,calc(var(--u)*11));white-space:nowrap}
 .play-intro .button::after{position:absolute;content:"";inset:-6px 0}
-.peek-back{position:absolute;right:5%;top:0;width:calc(var(--u)*164);transform-origin:50% 15%;animation:peek-in .66s var(--spring) both}
+.peek-back{position:absolute;right:5%;top:0;width:calc(var(--u)*212);transform-origin:50% 15%;animation:peek-in .66s var(--spring) both}
 .peek-back svg{display:block;width:100%;height:auto;pointer-events:none}
 .peek-visitor{transform-origin:77px 21px;animation:peek-arrive .76s var(--spring) both,peek-curious 4.8s .76s ease-in-out infinite}
 @keyframes peek-arrive{
@@ -83,11 +83,11 @@ html:has(.playground[open]){overflow:hidden}
   .play-intro{margin-top:clamp(28px,25svh - 108px,100px)}
   .play-intro h1{font-size:min(6.78vw,48px)}
   .play-intro p{font-size:clamp(14px,3.95vw,22px);line-height:1.18;margin-top:clamp(16px,2.9svh,24px)}
-  .play-cta{position:relative;margin-top:clamp(22px,4.1svh,34px)}
+  .play-cta{position:relative;margin-top:clamp(12px,2.7svh,26px);gap:clamp(15px,6vw,42px)}
   .play-intro .button{min-height:clamp(35px,9.2vw,41px);font-size:clamp(13px,3.5vw,16px);
     padding-inline:clamp(14px,4vw,20px);border-radius:10px}
-  .peek-back{top:50%;translate:0 -34%;right:clamp(9px,3vw,34px);width:clamp(64px,38vw - 57px,118px)}
-  .play-desk{margin-top:clamp(34px,16svh - 54px,80px)}
+  .peek-back{position:relative;inset:auto;width:min(33vw,19svh,172px);flex:none}
+  .play-desk{margin-top:clamp(12px,2.6svh,28px)}
   .play-tabs{position:static;transform:none;display:flex;gap:clamp(14px,4vw,22px);justify-content:center}
   .play-tabs button{width:clamp(44px,11.9vw,59px)}
   .play-frame{border-radius:21px}
@@ -97,8 +97,7 @@ html:has(.playground[open]){overflow:hidden}
 @media(max-height:590px) and (max-width:899px){
   .play-intro{margin-top:22px}
   .play-intro p{margin-top:14px}
-  .play-cta{margin-top:20px}
-  .play-desk{margin-top:28px}
+  .play-cta,.play-desk{margin-top:10px}
 }
 @media(orientation:landscape) and (max-height:550px){
   .play-page{--screen:min(49vw,103svh);--gap:12px;display:grid;grid-template-columns:43% 57%;
