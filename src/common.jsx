@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react'
+import {appURL} from './content'
 
 
 export const asset = file => './assets/' + file
@@ -19,7 +20,7 @@ export function Lines({lines}) {
   return lines.map((line,i)=><React.Fragment key={i}>{i>0 && <><br/>{' '}</>}{line}</React.Fragment>)
 }
 export function Upload({className='',icon=true,children}) {
-  return <a className={'button upload '+className} href="#play/duel">
+  return <a className={'button upload '+className} href={appURL}>
     {icon && <img src={asset('up.svg')} alt=""/>}{children||'Загрузить статью'}
   </a>
 }

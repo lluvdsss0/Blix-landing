@@ -1,4 +1,4 @@
-export const appURL = 'https://blix-omega.vercel.app/'
+export const appURL = '#play/duel'
 export const social = {vk:'https://vk.ru/club244273907', telegram:'https://t.me/blix_edu'}
 export const games = [
   {id:'stock', title:'Биржа', copy:['При правильном ответе график','будет подниматься, при ложном','накопленный опыт упадет']},

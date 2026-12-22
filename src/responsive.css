@@ -67,14 +67,14 @@
   .closing .upload{width:239px;font-size:19px;height:49px;gap:10px;margin-top:26px}
   .closing .upload img{width:20px;height:20px}
   .closing-bg{inset:30px 0 0}
-  footer{height:auto;min-height:285px;padding:42px var(--pad) calc(38.2vw + 52px);display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:30px}
+  footer{height:auto;padding:30px var(--pad) calc(min(31vw,212px) + 40px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:20px}
   footer p,footer nav,.socials{position:relative;inset:auto}
   footer p{font-size:clamp(18px,4.7vw,27px);line-height:1.1}
   footer nav{gap:17px}
   .socials{font-size:16px;grid-column:span 2}
   .socials>div{margin-top:9px}
   .socials a{height:34px}
-  .brand-bottom{height:auto;aspect-ratio:1728 / 660;bottom:18px}
+  .brand-bottom{height:min(31vw,212px);bottom:calc(14px + env(safe-area-inset-bottom))}
 }
 @media(max-width:665px){
   .hero .actions{padding-inline:6px;flex-wrap:nowrap;gap:7px}
@@ -117,8 +117,8 @@
 @media(max-width:899px){
   .trail.open .port-window,.free-visitor{pointer-events:auto;touch-action:none;cursor:grab;-webkit-touch-callout:none}
   .trail .port-window[data-lifted]{opacity:0;pointer-events:none}
-  .free-visitor{position:absolute;z-index:3;overflow:hidden;border-radius:0 0 45% 45% / 0 0 14% 14%}
-  .free-visitor .visitor{pointer-events:none;transition:scale .22s var(--spring)}
+  .free-visitor{position:absolute;z-index:3}
+  .free-visitor .figure{transition:scale .22s var(--spring)}
   .free-visitor[data-held]{z-index:4;cursor:grabbing}
-  .free-visitor[data-held] .visitor{scale:1.045}
+  .free-visitor[data-held] .figure{scale:1.045}
 }

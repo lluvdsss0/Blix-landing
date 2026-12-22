@@ -21,7 +21,7 @@ const css=readFileSync(join('dist/client/assets',cssFiles[0]),'utf8')
 
 const result=await build({
   entryPoints:['src/main.jsx'],bundle:true,format:'iife',jsx:'automatic',write:false,platform:'browser',minify:true,
-  target:['chrome99','safari15.4','firefox115'],loader:{'.css':'empty'},define:{'process.env.NODE_ENV':'"production"'},
+  target:['chrome99','safari15.4','firefox115'],loader:{'.css':'empty','.svg':'dataurl'},define:{'process.env.NODE_ENV':'"production"'},
   plugins:[{name:'embed',setup(b){
     b.onLoad({filter:/common\.jsx$/},args=>{
       const code=readFileSync(args.path,'utf8').replace("file => './assets/' + file","file => globalThis.blixFiles[file]")

@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react'
+import uploadBackground from './ui/upload-background.svg'
 import {asset,Lines,useVisible,noMotion,mobile} from './common'
 import {steps,questions,copyPrompt,appURL} from './content'
 import {useRail} from './rail'
@@ -140,8 +141,8 @@ function UploadStory(){
   }
   return <div className={'upload-story'+(mode?' interactive':'')} aria-label="Пример загрузки статьи в Blix"
     onKeyDown={e=>{if(e.key==='Escape')exit()}}>
-    <a className="glass" ref={opener} href="#play/duel">
-      <img src={asset('glass.svg')} alt=""/><span>Загрузить статью</span>
+    <a className="glass" ref={opener} href={appURL}>
+      <img src={uploadBackground} alt=""/><span>Загрузить статью</span>
     </a>
     <div className="upload-dialog" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();select(e.dataTransfer.files)}}>
       <strong>Добавить материал</strong>

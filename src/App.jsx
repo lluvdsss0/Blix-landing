@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react'
+import footerWordmark from './ui/footer-wordmark.svg'
 import {appURL,features,games,reviews,social,fieldColor} from './content'
 import {asset,Heading,Lines,Sprite,Upload,useVisible} from './common'
 import {FriendsArt} from './FriendsArt'
@@ -185,7 +186,7 @@ function Footer(){
       </div>
     </div>
     <a className="brand-bottom" href="#home" aria-label="В начало страницы">
-      <img alt="" src={asset('logo-base.svg')}/><Field name="footer"/>
+      <img alt="" src={footerWordmark}/><Field name="footer"/>
     </a>
   </footer>
 }

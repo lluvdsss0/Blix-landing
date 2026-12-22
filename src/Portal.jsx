@@ -9,15 +9,23 @@ export function Portal({index}) {
   return <div aria-hidden="true" className={'port-anchor anchor-'+index} data-dock={index}/>
 }
 
-// Windows on the original art. The inside edge of each portal hides the
-// bottom of the coat (or the back of a sideways visitor) as they peek out.
+// Each pose is cut from a full-length, transparent roster sheet. The path
+// follows the gaps between neighbouring sprites, never the portal opening.
+// In each 128 × 220 frame the face and hands extend beyond the rim; the
+// window alone hides the rest. The reader leans out of a vertical opening.
 const portraits=[
-  ['portal1',465,449,'74 61 360 364','M113 61H311L367 76 351 111Q383 132 391 157L448 207V438H45V186L149 179Q117 157 113 128Z'],
-  ['portal0',465,510,'86 44 380 436','M213 100L224 83 263 41 294 24H463V499H244L228 431Q194 458 154 452L125 436Q131 406 138 386Q108 386 87 359Q52 355 52 327Q50 306 72 293L73 282Q104 269 134 296Q108 263 108 208Q118 117 213 100Z'],
-  ['portal2',465,434,'69 46 336 371','M76 370Q80 342 111 324L135 283 116 265 83 203 75 62H303L319 110 328 138 342 173 357 196 416 199 389 269 374 287 360 295 360 316 346 343 304 381 220 385 163 387 103 382Z'],
-  ['group1',1086,362,'331 8 211 247','M332 0H542V210L530 262H332Z'],
-  ['group2',1086,362,'678 -4 210 246','M683 0H883V255H683Z'],
-  ['group1',1086,362,'699 17 211 247','M703 0H909V270H703Z']
+  {sheet:0, mask:'M698 36H850L854 135 908 148V202L888 232V354H704V269L697 229 681 207Z',
+    pose:'translate(64 220) scale(.535 -.535) translate(-793 -25)'},
+  {sheet:1, mask:'M13 12H198V208L190 251 179 356H13Z',
+    pose:'translate(150 70) rotate(60) scale(.525) translate(-105 -110)'},
+  {sheet:0, mask:'M4 30H193V118L182 157 184 189 173 211 164 352H4Z',
+    pose:'translate(64 0) scale(.55) translate(-98 -22)'},
+  {sheet:1, mask:'M329 26H543V183L522 202V356H329Z',
+    pose:'translate(64 0) scale(.56) translate(-436 -8)'},
+  {sheet:2, mask:'M683 8H883V356H683Z',
+    pose:'translate(64 0) scale(.589431) translate(-783 4)'},
+  {sheet:1, mask:'M702 24H910V356H702Z',
+    pose:'translate(64 0) scale(.568) translate(-804 -17)'}
 ]
 
 // The rim remains anchored. Once lifted, a visitor has its own document
@@ -52,8 +60,18 @@ function useLift(){
       if(!mobile.matches||drag||!e.isPrimary||e.button!==0)return
       const target=e.currentTarget
       if(!free&&!source.closest('.open'))return
+      const figure=target.querySelector('.figure')
       const rect=target.getBoundingClientRect()
-      drag={target,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-rect.left,dy:e.clientY-rect.top,rect}
+      drag={target,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-rect.left,dy:e.clientY-rect.top}
+      if(!free){
+        // Keep the same point under the finger when the full sprite is revealed.
+        const local=new DOMPoint(e.clientX,e.clientY).matrixTransform(figure.getScreenCTM().inverse())
+        const ratio=rect.width/source.offsetWidth
+        drag.dx=local.x*ratio
+        drag.dy=local.y*ratio
+        drag.width=figure.viewBox.baseVal.width*ratio
+        drag.height=figure.viewBox.baseVal.height*ratio
+      }
       target.setPointerCapture(e.pointerId)
     }
     function move(e){
@@ -62,13 +80,14 @@ function useLift(){
         if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<4)return
         drag.moved=true
         if(!free){
-          free=source.cloneNode(true)
+          free=document.createElement('div')
+          free.append(source.querySelector('.figure').cloneNode(true))
           free.className='free-visitor'
           const clip=free.querySelector('clipPath')
           clip.id+='-free'
           free.querySelector('image').setAttribute('clip-path','url(#'+clip.id+')')
-          free.style.width=drag.rect.width+'px'
-          free.style.height=drag.rect.height+'px'
+          free.style.width=drag.width+'px'
+          free.style.height=drag.height+'px'
           layer.append(free)
           source.dataset.lifted='true'
           connect(free)
@@ -112,7 +131,7 @@ function useLift(){
 
 export function Traveler({index:i}){
   const visitor=useLift()
-  const [tone,name]=pointers[i], [file,w,h,box,clip]=portraits[i]
+  const [tone,name]=pointers[i], {sheet,mask,pose}=portraits[i]
   const id='window'+useId().replace(/:/g,'')
   const direction=i===0?'down':i===1?'side':'up'
   return <div className={'trail '+tone+' '+direction+(routes[i].side<0?' left-bank':' right-bank')}>
@@ -121,10 +140,14 @@ export function Traveler({index:i}){
       <path d="M1 1L16 7.5 9.2 10.1 6 17Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" paintOrder="stroke"/>
     </svg>
     <div ref={visitor} className="port-window">
-      <svg className="visitor" viewBox={box} preserveAspectRatio="xMidYMax meet">
-        <defs><clipPath id={id}><path d={clip}/></clipPath></defs>
-        <image width={w} height={h} href={asset(file+'.webp')} clipPath={'url(#'+id+')'}/>
-      </svg>
+      <div className="visitor">
+        <svg className="figure" viewBox={direction==='side'?'0 0 220 160':'0 0 128 220'}>
+          <defs><clipPath id={id}><path d={mask}/></clipPath></defs>
+          <g transform={pose}>
+            <image width="1086" height="362" href={asset('group'+sheet+'.webp')} clipPath={'url(#'+id+')'}/>
+          </g>
+        </svg>
+      </div>
     </div>
   </div>
 }

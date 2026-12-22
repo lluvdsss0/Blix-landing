@@ -1,6 +1,6 @@
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
 import {asset} from './common'
-import {appURL,games,social} from './content'
+import {games,social} from './content'
 import {Field} from './Field'
 import {Bloom} from './Bloom'
 import {DragonArena} from './play/DragonArena'
@@ -57,7 +57,8 @@ function Table({game}){
   },[game,move,progress,complete])
   useEffect(()=>{
     const down=e=>{
-      if(e.ctrlKey||e.altKey||e.metaKey||!(e.code in keys))return
+      if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||!(e.code in keys))return
+      if(e.code==='Space'&&e.target.closest('button,a'))return
       e.preventDefault()
       if(!e.repeat)play(keys[e.code])
     }
@@ -139,8 +140,20 @@ export function Playground(){
     }
   },[game])
   function choose(id){
-    history.replaceState(history.state,'','#play/'+id)
+    if(id===game)return
     select(id)
+    // A local HTML preview can restrict History API writes. Gameplay is local.
+    const hash='#play/'+id
+    try{history.replaceState(history.state,'',hash)}
+    catch{location.hash=hash}
+  }
+  function switchWithKeys(e){
+    if(!['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))return
+    e.preventDefault()
+    const step=e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:1
+    const next=(games.findIndex(g=>g.id===game)+step+games.length)%games.length
+    choose(games[next].id)
+    e.currentTarget.children[next].focus({preventScroll:true})
   }
   function exit(e){
     e.preventDefault()
@@ -155,7 +168,9 @@ export function Playground(){
       <Field name="play"/>
       <header>
         <a href="#home" aria-label="На главную" className="logo"><img alt="Blix" src={asset('blix.svg')}/></a>
-        <nav aria-label="Меню"><a href="#contacts">Контакты</a><a href={appURL}>Приложение</a></nav>
+        <nav aria-label="Меню"><a href="#contacts">Контакты</a>
+          <a href={'#play/'+game} aria-current="page" onClick={e=>e.preventDefault()}>Приложение</a>
+        </nav>
       </header>
       <div className="play-intro">
         <h1 id="developing">Сервис пока в разработке...</h1>
@@ -166,10 +181,13 @@ export function Playground(){
         <img src={asset('portal1.webp')} alt=""/>
       </button>
       <div className="play-desk">
-        <div className="play-tabs" role="group" aria-label="Выбор игры">
-          {games.map(item=><button key={item.id} aria-label={item.title} title={item.title}
-            aria-pressed={item.id===game} onClick={()=>choose(item.id)}>
-            <img alt="" src={asset(item.id+'.svg')}/>
+        <div className="play-tabs" role="group" aria-label="Выбор игры" onKeyDown={switchWithKeys}>
+          {games.map(item=><button type="button" key={item.id} aria-label={item.title} title={item.title}
+            aria-pressed={item.id===game} onClick={e=>{
+              choose(item.id)
+              if(e.detail)ref.current.focus({preventScroll:true})
+            }}>
+            <img alt="" draggable="false" src={asset(item.id+'.svg')}/>
           </button>)}
         </div>
         <Table key={game} game={game}/>
