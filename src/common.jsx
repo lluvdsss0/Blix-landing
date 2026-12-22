@@ -28,8 +28,14 @@ export function useVisible(element, margin='0px') {
   },[element,margin])
   return visible
 }
+// Keep short Russian function words with the following word, including
+// chains like “и к учёбе”. Apply only to display copy, never the clipboard.
+const joinNext=/^[«“(]?(?:а|и|но|да|или|что|чтобы|не|ни|в|во|на|у|с|со|к|ко|о|об|обо|из|из-за|из-под|за|для|по|под|от|до|без|про|при|перед|над|через|между|после|вместо)$/iu
+export function typeset(text){
+  return text.replace(/(\S+) /gu,(match,word)=>joinNext.test(word)?word+'\u00a0':match)
+}
 export function Lines({lines}) {
-  return lines.map((line,i)=><React.Fragment key={i}>{i>0 && <><br/>{' '}</>}{line}</React.Fragment>)
+  return lines.map((line,i)=><React.Fragment key={i}>{i>0 && <><br/>{' '}</>}{typeset(line)}</React.Fragment>)
 }
 export function Upload({className='',icon=true,children}) {
   return <a className={'button upload '+className} href={appURL}>
@@ -41,8 +47,10 @@ export function Heading({children,hero=false}) {
   return <H className={hero?'intro-title':'reveal-title'}>
     {children.map((line,i)=><React.Fragment key={line}>
       {i>0 && <><br/>{' '}</>}
-      {line.split(' ').map((word,j,words)=><React.Fragment key={j}>
-        {j>0&&(/^(в|к|с|и)$/i.test(words[j-1])?'\u00a0':' ')}<span>{word}</span>
+      {typeset(line).split(' ').map((group,j)=><React.Fragment key={j}>
+        {j>0&&' '}<span className="word-group">{group.split('\u00a0').map((word,k)=>
+          <React.Fragment key={k}>{k>0&&' '}<span className="word">{word}</span></React.Fragment>
+        )}</span>
       </React.Fragment>)}
     </React.Fragment>)}
   </H>

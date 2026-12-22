@@ -1,5 +1,6 @@
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {asset,SiteHeader} from './common'
+import {asset,Lines,SiteHeader} from './common'
+import {PeekVisitor} from './Portal'
 import {games,social} from './content'
 import {Field} from './Field'
 import {Bloom} from './Bloom'
@@ -207,11 +208,11 @@ export function Playground(){
       <SiteHeader game={game}/>
       <div className="play-intro">
         <h1 id="developing">Сервис пока в&nbsp;разработке...</h1>
-        <p>Но мы делаем всё, чтобы ты смог<br/> скорее им воспользоваться!</p>
+        <p><Lines lines={['Но мы делаем всё, чтобы ты смог','скорее им воспользоваться!']}/></p>
         <div className="play-cta">
           <a className="button" href={social.telegram} target="_blank" rel="noopener noreferrer">Узнавать об&nbsp;анонсах</a>
           <button type="button" className="peek-back" aria-label="Вернуться на лендинг" onClick={exit}>
-            <img src={asset('portal1.webp')} alt=""/>
+            <PeekVisitor/>
           </button>
         </div>
       </div>

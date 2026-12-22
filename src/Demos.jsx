@@ -1,6 +1,6 @@
 import React,{useEffect,useRef,useState} from 'react'
 import uploadBackground from './ui/upload-background.svg'
-import {asset,Lines,useVisible,noMotion,mobile} from './common'
+import {asset,Lines,typeset,useVisible,noMotion,mobile} from './common'
 import {steps,questions,copyPrompt,appURL} from './content'
 import {useRail} from './rail'
 import {Portal} from './Portal'
@@ -107,9 +107,9 @@ function Quiz(){
   const [q,a,b,direction,correct]=questions[index]
   return <div ref={target} className={'quiz '+(visible?'playing ':'')+step+' '+(direction===0?'upper':'lower')+' '+(correct?'right':'wrong')}>
     <div key={index} className="quiz-copy">
-      <span className="question">{q}</span>
-      <span className="answer up-answer">{a}</span>
-      <span className="answer down-answer">{b}</span>
+      <span className="question">{typeset(q)}</span>
+      <span className="answer up-answer">{typeset(a)}</span>
+      <span className="answer down-answer">{typeset(b)}</span>
     </div>
     <Chart round={round}/>
     <i aria-hidden="true" className="demo-hand"/>
@@ -128,7 +128,7 @@ function UploadStory(){
     setMode('file')
     if(!/\.(pdf|docx?)$/i.test(f.name)){
       setFile('')
-      setError('Выбери PDF, DOC или DOCX')
+      setError('Выбери PDF, DOC или\u00a0DOCX')
     }else{
       setFile(f.name)
       setError('')
@@ -155,12 +155,12 @@ function UploadStory(){
         :<label className="file-drop">
           <input ref={target} type="file" accept=".pdf,.doc,.docx" aria-label="Выбрать PDF, DOC или DOCX"
             onClick={()=>setMode('file')} onChange={e=>select(e.target.files)}/>
-          {mode ? <span className="filename">{file||error||'Выбери PDF, DOC или DOCX'}</span>
+          {mode ? <span className="filename">{file||error||'Выбери PDF, DOC или\u00a0DOCX'}</span>
             : <><span className="placeholder"><img alt="" src={asset('up.svg')}/>PDF, DOC, DOCX</span>
               <span className="picked-file">Микроэкономика.pdf</span></>}
         </label>}
       {mode ? <>
-        <span className="local-hint">Пробный режим. Материал остаётся на устройстве.</span>
+        <span className="local-hint">Пробный режим. Материал остаётся на&nbsp;устройстве.</span>
         <div className="sample-actions">
           <button onClick={exit}>Закрыть</button><a href={appURL}>Открыть Blix</a>
         </div></>
@@ -187,13 +187,13 @@ function CopyStory(){
       try{ok=document.execCommand('copy')}catch{}
       field.remove()
     }
-    setActual(ok?'Скопировано':'Выдели и скопируй текст')
+    setActual(ok?'Скопировано':'Выдели и\u00a0скопируй текст')
     clearTimeout(timeout.current)
     timeout.current=setTimeout(()=>setActual(''),ok?5000:14000)
   }
   return <div className={'copy-story '+(actual?'manual':'')}>
-    <div className="callout">Промпт по ошибкам</div>
-    <div className="prompt-text"><strong>Промпт по ошибкам</strong>{copyPrompt}</div>
+    <div className="callout">Промпт по&nbsp;ошибкам</div>
+    <div className="prompt-text"><strong>Промпт по&nbsp;ошибкам</strong>{typeset(copyPrompt)}</div>
     <button className="copy-icon" onClick={copy} aria-label="Скопировать промпт">
       <img alt="" src={asset('copy.svg')}/>
     </button>
@@ -203,9 +203,9 @@ function CopyStory(){
 }
 function Replay(){
   return <div className="replay">
-    <span className="answer">Цена и объём вырастут</span>
+    <span className="answer">Цена и&nbsp;объём вырастут</span>
     <Battle/>
-    <span className="answer">Цена и объём снизятся</span>
+    <span className="answer">Цена и&nbsp;объём снизятся</span>
     <i aria-hidden="true" className="demo-hand"/>
   </div>
 }
@@ -215,7 +215,7 @@ function Step({index,parts,offset}){
   const visible=useVisible(ref,'30px')
   return <article ref={ref} style={{'--slot':offset}} className={'step step-'+index+(visible?' running':'')}>
     <span className="step-no" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
-    <h3>{parts[0]}</h3><p><Lines lines={parts.slice(1)}/></p>
+    <h3>{typeset(parts[0])}</h3><p><Lines lines={parts.slice(1)}/></p>
     <Story/>
   </article>
 }

@@ -31,7 +31,8 @@ section,footer{position:relative}
 h1,h2{position:absolute;width:100%;margin-inline:auto;font-weight:500;pointer-events:none}
 h1{font-size:80px;line-height:80px;letter-spacing:0}
 h2{font-size:64px;line-height:70px}
-h2 span{display:inline-block}
+.word-group{white-space:nowrap}
+h2 .word{display:inline-block}
 h3{font-size:24px;line-height:29px;font-weight:500}
 .lead{position:absolute;width:100%;font-size:32px;line-height:32px;color:#575757;letter-spacing:.018em}
 .actions{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center}

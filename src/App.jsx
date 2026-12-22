@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react'
 import footerWordmark from './ui/footer-wordmark.svg'
 import {appURL,features,games,reviews,social,fieldColor} from './content'
-import {asset,Heading,Lines,SiteHeader,Sprite,Upload,useVisible} from './common'
+import {asset,Heading,Lines,SiteHeader,Sprite,typeset,Upload,useVisible} from './common'
 import {FriendsArt} from './FriendsArt'
 import {useRail,wrap} from './rail'
 import {Playground} from './Playground'
@@ -18,7 +18,7 @@ function Hero({onSelect}){
     <SiteHeader/>
     <Heading hero>{['Играй и разбирайся','в сложном материале']}</Heading>
     <div className="actions">
-      <a className="button white" href={social.telegram}>Узнавать об анонсах</a>
+      <a className="button white" href={social.telegram}>Узнавать об&nbsp;анонсах</a>
       <Upload/>
     </div>
     <div className="launch" aria-label="Выбери мини-игру">
@@ -39,7 +39,7 @@ function Games({selection}){
   return <section className="games" id="games">
     <Portal index={0}/>
     <Heading>{['Мы хотим, чтобы твое «еще пять','минуточек» относилось и к учебе']}</Heading>
-    <p className="lead">Выбирай мини-игру и усваивай<br/> материал в интерактиве</p>
+    <p className="lead"><Lines lines={['Выбирай мини-игру и усваивай','материал в интерактиве']}/></p>
     <div className="game-nav" role="group" aria-label="Выбор мини-игры" onKeyDown={e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key))return
       e.preventDefault()
@@ -61,7 +61,7 @@ function Games({selection}){
         }
         return <article key={id} style={pose} className={'game-card '+id+' '+(current?'current':offset<0?'before':'after')}
           aria-label={title} aria-current={current?'true':undefined}>
-          <div className="game-top"><span className="game-symbol"><img src={asset(id+'-dark.svg')} alt=""/></span><h3>{title}</h3></div>
+          <div className="game-top"><span className="game-symbol"><img src={asset(id+'-dark.svg')} alt=""/></span><h3>{typeset(title)}</h3></div>
           <div className="game-media">
             {i===0?<Chart active={current}/>:i===1?<Battle active={current}/>:<Bloom active={current}/>}
           </div>
@@ -78,7 +78,7 @@ function Characters(){
   return <section className="characters" id="characters">
     <Portal index={2}/>
     <Heading>{['Новая тема','Новый образ спутника']}</Heading>
-    <p className="lead">У каждого в нашем комьюнити Blix свой<br/> персонаж. Твой спутник — отражение твоих<br/> знаний: он меняется по мере твоего прогресса!</p>
+    <p className="lead"><Lines lines={['У каждого в нашем комьюнити Blix свой','персонаж. Твой спутник — отражение твоих','знаний: он меняется по мере твоего прогресса!']}/></p>
     <Cast/>
   </section>
 }
@@ -147,8 +147,8 @@ function Reviews(){
           </div>
           <img className="stars" src={asset('stars.svg')} alt="5 из 5"/>
         </div>
-        <blockquote>{item.lines?<Lines lines={item.lines}/>:item.text}</blockquote>
-        <div className="author">{item.name}<small>{item.detail}</small></div>
+        <blockquote>{item.lines?<Lines lines={item.lines}/>:typeset(item.text)}</blockquote>
+        <div className="author">{item.name}<small>{typeset(item.detail)}</small></div>
       </article>)}
     </div>
   </section>
@@ -160,19 +160,19 @@ function Closing(){
       <Field name="end"/>
     </div>
     <Heading>{['Начни с любопытства.','Выйди с новым знанием.']}</Heading>
-    <p className="lead">Наверняка у тебя уже есть статья, до которой всё<br/> не доходили руки. С неё и начнём.</p>
+    <p className="lead"><Lines lines={['Наверняка у тебя уже есть статья, до которой всё','не доходили руки. С неё и начнём.']}/></p>
     <Upload/>
   </section>
 }
 function Footer(){
   
   return <footer id="contacts">
-    <p>Играй и разбирайся<br/>в сложном материале</p>
+    <p><Lines lines={['Играй и разбирайся','в сложном материале']}/></p>
     <nav aria-label="Соцсети и приложение">
       <a href="#socials">Соцсети</a><a href={appURL}>Приложение</a>
     </nav>
     <div className="socials" id="socials">
-      <span>Мы в соцсетях</span>
+      <span>Мы в&nbsp;соцсетях</span>
       <div>
         <a href={social.vk} title="Blix ВКонтакте" target="_blank" rel="noopener noreferrer">
           <img alt="" src={asset('vk.svg')}/>VK

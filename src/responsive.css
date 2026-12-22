@@ -13,10 +13,10 @@
   .site-header .logo img{width:clamp(72px,19.5vw,90px)}
   .site-header nav{gap:clamp(19px,6vw,44px)}
   footer nav{font-size:clamp(13px,3.55vw,18px)}
-  .intro-title{top:auto;margin:clamp(122px,18svh,198px) 0 29px}
+  .intro-title{top:auto;margin:clamp(122px,18svh,198px) 0 24px}
   .actions .button.white{height:45px;width:auto}
   .hero .actions .upload{height:45px}
-  .launch{top:auto;bottom:115px;height:49px}
+  .launch{top:auto;bottom:99px;height:49px}
   .launch-icon{width:49px;height:49px;left:-24.5px}
   .how,.games,.characters,.friends,.reviews,.closing{height:auto}
   .how{padding-top:56px}
@@ -44,7 +44,7 @@
   .friend-row{margin-top:36px;gap:16px;flex-direction:column;align-items:center;width:calc(100% - 32px);height:auto}
   .friend-nav,.friend-picture{border-radius:22px;width:100%;max-width:590px}
   .friend-nav{padding:12px;gap:10px}
-  .friend-nav button{font-size:clamp(14px,3.55vw,19px);line-height:1.08;min-height:clamp(95px,22vw,138px);padding:0 7px;border-radius:16px;color:#929292}
+  .friend-nav button{font-size:clamp(14px,3.55vw,19px);line-height:1.15;min-height:clamp(95px,22vw,138px);padding:0 7px;border-radius:16px;color:#929292;text-wrap:balance}
   .friend-nav button br{display:none}
   .friend-picture{flex:none;aspect-ratio:583/428}
   .review-stack{width:calc(100% - 32px);max-width:600px;height:322px}

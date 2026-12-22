@@ -108,7 +108,7 @@ export function choreography(stage,view,zoom){
     obj.dx=obj.x0*shift
     obj.dy=obj.y0*shift
   }
-  const intro=all('.how h2 span')
+  const intro=all('.how h2 .word')
   const introY=box(get('.how h2')).y
   const entry=Math.max(.13*unit,Math.min((small?.195:.29)*unit,introY-at-.52*height))
   ;[0,4,3,2,5,7].forEach((w,i)=>{
@@ -192,7 +192,7 @@ export function choreography(stage,view,zoom){
     })
   })
 
-  const games=all('.games h2 span')
+  const games=all('.games h2 .word')
   const nav=all('.game-nav button')
   const deck=box(get('.deck'))
   const gameY=box(get('.games h2')).y
@@ -222,7 +222,7 @@ export function choreography(stage,view,zoom){
   cue(5,point(slot,.91,.59,{mount:rack}),media,unit*.165)
   cue(4,point(slot,.635,.88,{mount:rack,control:'.game-card.current .button'}),media+unit*.065,unit*.22)
 
-  const characterWords=all('.characters h2 span')
+  const characterWords=all('.characters h2 .word')
   const roster=box(get('.roster'))
   const pages=all('.pages button')
   const left=get('.roster .previous'),right=get('.roster .next')
@@ -237,7 +237,7 @@ export function choreography(stage,view,zoom){
     cue(i,tap(nav,.51,.57),box(nav).y-height*(small?.59:.48),unit*.185)
   })
 
-  const together=all('.friends h2 span')
+  const together=all('.friends h2 .word')
   const invite=get('.friends .try')
   const friends=all('.friend-nav button')
   const art=box(get('.friend-picture'))

@@ -129,10 +129,38 @@ function useLift(){
   return node
 }
 
+function Portrait({index}){
+  const {sheet,mask,pose}=portraits[index]
+  const id='window'+useId().replace(/:/g,'')
+  return <>
+    <defs><clipPath id={id}><path d={mask}/></clipPath></defs>
+    <g transform={pose}>
+      <image width="1086" height="362" href={asset('group'+sheet+'.webp')} clipPath={'url(#'+id+')'}/>
+    </g>
+  </>
+}
+
+// The demo uses the same upside-down visitor, facing the announcement link.
+// Only the figure moves. Keep the opening and the button's hit area still.
+export function PeekVisitor(){
+  const id='peek'+useId().replace(/:/g,'')
+  return <svg viewBox="0 0 154 150" aria-hidden="true">
+    <defs><clipPath id={id}>
+      <path d="M13 21a64 14 0 0 1 128 0l13 40v89H0V61Z"/>
+    </clipPath></defs>
+    <ellipse cx="77" cy="21" rx="77" ry="21" fill="#fa914c"/>
+    <ellipse cx="77" cy="21" rx="64" ry="14" fill="#241c31"/>
+    <g clipPath={'url(#'+id+')'}>
+      <g className="peek-visitor">
+        <g transform="translate(141 -68) scale(-1 1)"><Portrait index={0}/></g>
+      </g>
+    </g>
+  </svg>
+}
+
 export function Traveler({index:i}){
   const visitor=useLift()
-  const [tone,name]=pointers[i], {sheet,mask,pose}=portraits[i]
-  const id='window'+useId().replace(/:/g,'')
+  const [tone,name]=pointers[i]
   const direction=i===0?'down':i===1?'side':'up'
   return <div className={'trail '+tone+' '+direction+(routes[i].side<0?' left-bank':' right-bank')}>
     <div className="ticket"><span>{name}</span></div>
@@ -142,10 +170,7 @@ export function Traveler({index:i}){
     <div ref={visitor} className="port-window">
       <div className="visitor">
         <svg className="figure" viewBox={direction==='side'?'0 0 220 160':'0 0 128 220'}>
-          <defs><clipPath id={id}><path d={mask}/></clipPath></defs>
-          <g transform={pose}>
-            <image width="1086" height="362" href={asset('group'+sheet+'.webp')} clipPath={'url(#'+id+')'}/>
-          </g>
+          <Portrait index={i}/>
         </svg>
       </div>
     </div>

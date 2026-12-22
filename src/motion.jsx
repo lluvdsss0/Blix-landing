@@ -59,7 +59,7 @@ export function useStory(){
         hero:stage.querySelector('.hero').getBoundingClientRect().height/scale,
         base:xy(launch,.5,.5),
         anchors:travelers.map(({anchor},i)=>xy(anchor,i===1?.2:.5,i===0?.12:i===1?.5:.84))}
-      titles=[...stage.querySelectorAll('.reveal-title')].map(el=>[xy(el,.5,.5)[1],[...el.querySelectorAll('span')]])
+      titles=[...stage.querySelectorAll('.reveal-title')].map(el=>[xy(el,.5,.5)[1],[...el.querySelectorAll('.word')]])
       direction=noMotion.matches?null:choreography(stage,view,scale)
       cancelAnimationFrame(tick)
       renderedY=null
