@@ -40,7 +40,7 @@ h3{font-size:24px;line-height:29px;font-weight:500}
   transition:transform .26s var(--spring),background-color .22s,color .22s,box-shadow .24s}
 .button img{width:20px;height:20px;transition:transform .27s var(--spring),filter .21s}
 .button.white{background:var(--paper);color:var(--ink);border-radius:12px}
-.upload{width:189px;height:46px}
+.upload{width:227px;height:46px}
 @media (hover:hover){
   .button:hover{transform:translateY(-3px);background:#292929;box-shadow:0 6px 16px #10101015}
   .button:hover img{transform:translateY(-2px)}
@@ -51,11 +51,12 @@ h3{font-size:24px;line-height:29px;font-weight:500}
 .hero{height:912px}
 .field{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;user-select:none}
 header{position:absolute;left:271px;top:40.39px;width:1186px;height:56px;background:var(--grey);border-radius:18px;
-  display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 20px}
+  display:flex;align-items:center;justify-content:space-between;padding:0 25px 0 20px}
 .logo img{width:101.5px}
-header nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:60px;font-size:18px}
+header nav{display:flex;gap:60px;font-size:20px}
+header nav a{display:flex;align-items:center;min-height:44px}
 nav a{transition:opacity .22s}
-header .upload{height:42px}
+
 .intro-title{top:323.39px}
 .hero .actions{top:508px}
 .hero .white{background:var(--grey);width:246px;height:46px}
@@ -77,6 +78,8 @@ header .upload{height:42px}
 .how h2{top:64px}
 .steps{position:absolute;top:297px;left:150px;width:1429px;display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
 .step{position:relative;background:var(--grey);border-radius:28.48px;width:463px;height:520.88px;overflow:hidden;isolation:isolate}
+.step-no{position:absolute;z-index:7;display:grid;place-items:center;top:50%;left:0;translate:0 -50%;
+  color:#929292;background:white;font-size:20px;width:30px;height:38px;padding-right:5px;border-radius:0 12px 12px 0;pointer-events:none}
 .step h3{margin-top:23px;line-height:29px}
 .step p{font-size:20px;line-height:24px;margin-top:8px;color:#989898}
 .sprite{position:absolute;inset:0;max-width:none;width:100%;pointer-events:none;display:block}

@@ -57,3 +57,27 @@
   56%{opacity:1;transform:translate(var(--x),var(--y)) rotate(80deg)}
   72%{opacity:0;transform:translate(calc(var(--x)*1.24),calc(var(--y) + 60px)) rotate(168deg) scale(.3)}
 }
+
+.garden{border-radius:inherit}
+.garden .charge{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--growth)*.2);transition:stroke-dashoffset .43s var(--ease)}
+.garden .sprout{transform-origin:426px 340px;transform:scale(calc(.22 + var(--growth)*.156));transition:transform .52s .13s var(--spring)}
+.garden .corolla{transform-origin:467px 215px;transform:scale(calc(.07 + var(--growth)*.055 + var(--bloom)*.655));transition:transform .5s .2s var(--spring)}
+.garden :is(.left-leaf,.high-leaf,.low-leaf){transition:transform .45s .17s var(--spring);transform:scale(.08) rotate(var(--twist))}
+.garden:not([data-growth="0"]) .left-leaf,.garden:is([data-growth="2"],[data-growth="3"],[data-growth="4"],[data-growth="5"]) .low-leaf,
+.garden:is([data-growth="3"],[data-growth="4"],[data-growth="5"]) .high-leaf{transform:none}
+.garden[data-growth="5"] .ember{animation:ember 1.9s var(--wait) ease-out both}
+.garden[data-growth="5"] .flash{animation:burst 1.8s ease-out both}
+.garden [data-crystal]{cursor:pointer}
+.garden .gem{animation:float-stone 2.7s ease-in-out infinite alternate}
+.garden .gem-1,.garden .gem-3{animation-delay:-1.4s}
+.garden .gem-0,.garden .gem-4{animation-delay:-.5s}
+.garden [data-crystal]:hover .facet{opacity:.34}
+@keyframes float-stone{to{transform:translateY(calc(var(--drift)*.45)) rotate(var(--angle))}}
+.spark-trail{pointer-events:none}
+.spark-trail circle{transform-box:fill-box;transform-origin:center;animation:wave-out .48s ease-out both}
+.spark-trail path{stroke-dasharray:.19 1;stroke-linecap:round;animation:connect-gem .5s ease-in-out both}
+.garden[data-success=false] .spark-trail path{display:none}
+.garden[data-success=false] .sprout{animation:wilt .48s ease-in-out}
+@keyframes connect-gem{from{stroke-dashoffset:.2}to{stroke-dashoffset:-1}}
+@keyframes wave-out{from{transform:scale(.4);opacity:1}to{transform:scale(2);opacity:0}}
+@keyframes wilt{35%{rotate:12deg}67%{rotate:-5deg}}

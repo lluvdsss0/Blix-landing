@@ -1,21 +1,22 @@
 import React, {useEffect, useRef, useState} from 'react'
-import {appURL,features,games,groups,reviews,social,fieldColor} from './content'
-import {asset,Heading,Lines,Sprite,Upload,useSwipe,useVisible} from './common'
+import {appURL,features,games,reviews,social,fieldColor} from './content'
+import {asset,Heading,Lines,Sprite,Upload,useVisible} from './common'
 import {FriendsArt} from './FriendsArt'
+import {useRail,wrap} from './rail'
+import {Playground} from './Playground'
 import {Cast} from './Cast'
 import {Bloom} from './Bloom'
 import {Battle,Chart,Steps} from './Demos'
 import {Field,Portal,Trails,useStory} from './motion'
 
-const wrap=n=>(n%3+3)%3
+
 
 function Hero({onSelect}){
   return <section className="hero" id="home">
     <Field name="hero"/>
     <header>
       <a href="#home" aria-label="Blix" className="logo"><img alt="blix" src={asset('blix.svg')}/></a>
-      <nav aria-label="Меню"><a href="#contacts">Контакты</a><a href={appURL}>MVP</a></nav>
-      <Upload/>
+      <nav aria-label="Меню"><a href="#contacts">Контакты</a><a href={appURL}>Приложение</a></nav>
     </header>
     <Heading hero>{['Играй и разбирайся','в сложном материале']}</Heading>
     <div className="actions">
@@ -31,8 +32,12 @@ function Hero({onSelect}){
   </section>
 }
 
-function Games({index,setIndex}){
-  const swipe=useSwipe(d=>setIndex(wrap(index+d)))
+function Games({selection}){
+  const rail=useRail(3,el=>el.querySelector('.game-card').getBoundingClientRect().width*.90,selection.index)
+  const last=useRef(selection)
+  useEffect(()=>{
+    if(selection!==last.current){last.current=selection;rail.choose(selection.index)}
+  },[selection])
   return <section className="games" id="games">
     <Portal index={0}/>
     <Heading>{['Мы хотим, чтобы твое «еще пять','минуточек» относилось и к учебе']}</Heading>
@@ -40,68 +45,43 @@ function Games({index,setIndex}){
     <div className="game-nav" role="group" aria-label="Выбор мини-игры" onKeyDown={e=>{
       if(!['ArrowLeft','ArrowRight'].includes(e.key))return
       e.preventDefault()
-      const next=wrap(index+(e.key==='ArrowRight'?1:-1))
-      setIndex(next); e.currentTarget.children[next].focus()
+      const next=wrap(rail.index+(e.key==='ArrowRight'?1:-1),3)
+      rail.choose(next); e.currentTarget.children[next].focus()
     }}>
-      {games.map((g,i)=><button key={g.id} aria-pressed={i===index} aria-label={g.title} onClick={()=>setIndex(i)}>
+      {games.map((g,i)=><button key={g.id} aria-pressed={i===rail.index} aria-label={g.title} onClick={()=>rail.choose(i)}>
         <img src={asset(g.id+'.svg')} alt=""/>
       </button>)}
     </div>
-    <div className="deck" {...swipe}>
+    <div className="deck" {...rail.bind} role="region" aria-label="Мини-игры">
       {games.map(({id,title,copy},i)=>{
-        const offset=wrap(i-index+1)-1
-        const current=offset===0
-        return <article key={id} className={'game-card '+id+' '+['before','current','after'][offset+1]}
+        const offset=rail.offset(i),away=Math.abs(offset)
+        const current=i===rail.index
+        const depth=Math.min(1,away)
+        const pose={
+          '--dx':offset,'--depth':depth,'--angle':Math.max(-1,Math.min(1,offset)),
+          opacity:Math.min(1,Math.max(0,(1.5-away)*2.35)),zIndex:current?3:0
+        }
+        return <article key={id} style={pose} className={'game-card '+id+' '+(current?'current':offset<0?'before':'after')}
           aria-label={title} aria-current={current?'true':undefined}>
           <div className="game-top"><span className="game-symbol"><img src={asset(id+'-dark.svg')} alt=""/></span><h3>{title}</h3></div>
           <div className="game-media">
             {i===0?<Chart active={current}/>:i===1?<Battle active={current}/>:<Bloom active={current}/>}
           </div>
           <p><Lines lines={copy}/></p>
-          <a className="button small" href={appURL} tabIndex={current?0:-1}>Загрузить</a>
-          {!current && <button className="pick-card" tabIndex={-1} aria-label={'Выбрать «'+title+'»'} onClick={()=>setIndex(i)}/>}
+          <a className="button small" href={'#play/'+id} tabIndex={current?0:-1}>Загрузить статью</a>
+          {!current && <button className="pick-card" tabIndex={-1} aria-label={'Выбрать «'+title+'»'} onClick={()=>rail.choose(i)}/>}
         </article>
       })}
-      <div className="deck-mask" aria-hidden="true"/>
+      <div className="deck-mask" style={{opacity:Math.cos(Math.PI*rail.phase)**2}} aria-hidden="true"/>
     </div>
   </section>
 }
 function Characters(){
-  const [index,setIndex]=useState(0)
-  const [direction,setDirection]=useState(0)
-  const [zoom,setZoom]=useState(0)
-  const info=useRef(null)
-  const target=useRef(null),visible=useVisible(target,'50px')
-  const go=d=>{if(!d)return;setDirection(d);setIndex(old=>wrap(old+d));setZoom(0)}
-  const swipe=useSwipe(go)
   return <section className="characters" id="characters">
     <Portal index={2}/>
     <Heading>{['Новая тема','Новый образ спутника']}</Heading>
     <p className="lead">У каждого в нашем комьюнити Blix свой<br/> персонаж. Твой спутник — отражение твоих<br/> знаний: он меняется по мере твоего прогресса!</p>
-    <div className="actions"><button className="button white" onClick={()=>info.current.showModal()}>Узнать больше</button><Upload/></div>
-    <div ref={target} className={'roster'+(visible?' running':'')} {...swipe} aria-live="polite">
-      <div key={index} className={'roster-inner'+(direction?' moved':'')} style={{'--direction':direction}}>
-        <Cast row={index} selected={zoom}/>
-        {groups[index].map(([label,color],i)=><button className={'tag tag-'+i} key={label} style={{'--color':color}}
-          aria-pressed={zoom===i+1} onClick={()=>setZoom(zoom===i+1?0:i+1)}><i/>{label}</button>)}
-      </div>
-    </div>
-    <div className="roster-nav">
-      <button onClick={()=>go(-1)} aria-label="Предыдущие персонажи"><img src={asset('arrow-left.svg')} alt=""/></button>
-      <div className="page-choose">
-        <div className="pages">{groups.map((_,i)=><button key={i} aria-label={'Группа персонажей '+(i+1)} aria-pressed={index===i} onClick={()=>go(i-index)}/>)}</div>
-        <span>Выбери свою сферу</span>
-      </div>
-      <button onClick={()=>go(1)} aria-label="Следующие персонажи"><img src={asset('arrow-right.svg')} alt=""/></button>
-    </div>
-    <dialog ref={info} onClick={e=>{if(e.target===info.current)info.current.close()}} aria-labelledby="more">
-      <div className="detail">
-        <h3 id="more">Как меняется спутник?</h3>
-        <div className="dialog-art"><Cast row={index}/></div>
-        <p>Изучай новые темы и открывай образы для своего персонажа. У физика появится призма, у биолога — лупа. Рядом с каждым спутником живёт питомец.</p>
-        <div className="dialog-actions"><button className="button white" onClick={()=>info.current.close()}>Закрыть</button><Upload/></div>
-      </div>
-    </dialog>
+    <Cast/>
   </section>
 }
 function Friends(){
@@ -127,49 +107,41 @@ function Friends(){
 }
 function Reviews(){
   const ref=useRef(null)
-  const [index,setIndex]=useState(0)
-  const [previous,setPrevious]=useState(-1)
-  const [direction,setDirection]=useState(1)
-  const position=useRef(0)
-  const choose=(n,d)=>{
-    if(n===position.current)return
-    setPrevious(position.current)
-    setDirection(d||Math.sign(n-position.current))
-    position.current=n;setIndex(n)
-  }
+  const rail=useRail(reviews.length,el=>el.getBoundingClientRect().width)
+  const {index}=rail
+  const locked=useRef(false)
+  const choose=useRef(rail.choose)
+  choose.current=rail.choose
   useEffect(()=>{
     const el=ref.current
-    let last=-1,raf
-    const update=()=>{
+    let last=0,frame
+    function update(){
       const b=el.getBoundingClientRect()
-      const height=window.innerHeight
-      if(b.top>height || b.bottom<0){last=-1;return}
-      const span=Math.min(.29*height,b.height*.55)
-      const n=Math.max(0,Math.min(2,Math.floor((height*.5-b.top-b.height*.5)/span+1.5)))
-      if(last!==n){choose(n);last=n}
+      if(b.top>innerHeight||b.bottom<0){locked.current=false;return}
+      if(locked.current)return
+      const span=Math.min(.28*innerHeight,b.height*.48)
+      const n=Math.max(0,Math.min(2,Math.round((innerHeight*.5-b.top-b.height*.5)/span+1)))
+      if(last!==n){choose.current(n);last=n}
     }
-    const change=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update)}
-    window.addEventListener('scroll',change,{passive:true});window.addEventListener('resize',change)
+    const change=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(update)}
+    window.addEventListener('scroll',change,{passive:true})
     update()
-    return ()=>{cancelAnimationFrame(raf);window.removeEventListener('scroll',change);window.removeEventListener('resize',change)}
+    return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',change)}
   },[])
-  const swipe=useSwipe(d=>choose(wrap(index+d),d))
   return <section className="reviews" id="reviews" aria-label="Отзывы">
     <Portal index={1}/>
-    <div className="review-stack" ref={ref} {...swipe} role="group" aria-roledescription="Карусель" tabIndex={0}
+    <div className="review-stack" ref={ref} {...rail.bind} onPointerDownCapture={()=>{locked.current=true}} role="group" aria-roledescription="Карусель" tabIndex={0}
       aria-label={'Отзыв '+(index+1)+' из 3. Используй стрелки для переключения.'}
       onKeyDown={e=>{
-        if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){
-          e.preventDefault()
-          const d=e.key==='ArrowLeft'?-1:1
-          choose(wrap(index+d),d)
-        }
+        locked.current=true
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();rail.by(1)}
+        else rail.bind.onKeyDown(e)
       }}
-      onClick={e=>{if(!window.getSelection().toString())choose(wrap(index+1),1)}}>
+      onClick={()=>rail.by(1)}>
       <div className="back-two"/><div className="back-one"/>
       {reviews.map((item,i)=><article key={i}
-        className={'review '+(i===index?'reading':i===previous?'leaving':'waiting')}
-        aria-hidden={i!==index} style={{'--dir':direction}}>
+        className="review" aria-hidden={i!==index}
+        style={{'--shift':rail.offset(i),'--away':Math.min(1,Math.abs(rail.offset(i))),zIndex:i===index?2:1}}>
         <div className="rating">
           <div className="badge" style={{'--color':fieldColor(item.field)}}><i/>{item.field}</div>
           <div className={'review-pic pic-'+i}>
@@ -199,7 +171,7 @@ function Footer(){
   return <footer id="contacts">
     <p>Играй и разбирайся<br/>в сложном материале</p>
     <nav aria-label="Контакты и приложение">
-      <a href="#socials">Контакты</a><a href={appURL}>MVP</a>
+      <a href="#socials">Контакты</a><a href={appURL}>Приложение</a>
     </nav>
     <div className="socials" id="socials">
       <span>Мы в соцсетях</span>
@@ -218,16 +190,16 @@ function Footer(){
   </footer>
 }
 export function App(){
-  const [game,setGame]=useState(0)
+  const [game,setGame]=useState({index:0})
   useStory()
-  return <div className="stage">
+  return <><div className="stage">
     <main>
-      <Hero onSelect={setGame}/>
+      <Hero onSelect={index=>setGame({index})}/>
       <section id="how" className="how">
         <Heading>{['Прочитал и все забыл...','Мы поможем тебе запомнить!']}</Heading>
         <Steps/>
       </section>
-      <Games index={game} setIndex={setGame}/>
+      <Games selection={game}/>
       <Characters/>
       <Friends/>
       <Reviews/>
@@ -235,5 +207,5 @@ export function App(){
     </main>
     <Footer/>
     <Trails/>
-  </div>
+  </div><Playground/></>
 }

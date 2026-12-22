@@ -1,6 +1,6 @@
 @media(max-width:899px){
   .stage{width:100%;font-size:17px;--pad:clamp(16px,5vw,36px);--block:clamp(76px,15vw,120px)}
-  h1,h2,.lead,.actions,.steps,.game-nav,.roster,.roster-nav,.friend-row,.friends .try,.review-stack,.closing .upload{position:relative;inset:auto;transform:none;margin:0 auto}
+  h1,h2,.lead,.actions,.steps,.game-nav,.friend-row,.friends .try,.review-stack,.closing .upload{position:relative;inset:auto;transform:none;margin:0 auto}
   h1,h2,.lead{padding-inline:var(--pad);text-wrap:balance}
   h1{font-size:clamp(28px,7.85vw,58px);line-height:1.04}
   h2{font-size:clamp(28px,7.25vw,49px);line-height:1.055}
@@ -9,10 +9,9 @@
   .button,.upload{width:auto;min-height:44px;font-size:clamp(14px,3.55vw,18px);gap:8px;padding:0 clamp(12px,4vw,25px);border-radius:12px}
   .button img{width:17px;height:17px}
   .hero{height:clamp(535px,76svh,740px);padding-top:20px;display:flex;flex-direction:column;align-items:center}
-  header{top:auto;left:auto;position:relative;width:calc(100% - var(--pad) * 2);height:52px;padding:0 6px 0 13px;border-radius:16px;flex-shrink:0}
+  header{top:auto;left:auto;position:relative;width:calc(100% - var(--pad) * 2);height:52px;padding:0 15px;border-radius:16px;flex-shrink:0}
   .logo img{width:clamp(68px,17vw,86px)}
-  header nav{font-size:14px;gap:14px;position:relative;left:auto;transform:none}
-  header .upload{min-height:40px;height:40px;padding-inline:14px}
+  header nav,footer nav{font-size:clamp(13px,3.55vw,18px);gap:clamp(14px,4vw,34px)}
   .intro-title{top:auto;margin:clamp(122px,18svh,198px) 0 24px}
   .actions .button.white{height:45px;width:auto}
   .hero .actions .upload{height:45px}
@@ -21,8 +20,13 @@
   .how,.games,.characters,.friends,.reviews,.closing{height:auto}
   .how{padding-top:56px}
   .how h2,.games h2,.characters h2,.friends h2,.closing h2{top:auto}
-  .how h2{font-size:clamp(25px,6.42vw,45px);max-width:800px}
-  .steps{max-width:740px;width:calc(100% - 32px);margin-top:42px;gap:15px;justify-content:center}
+  .how h2{font-size:clamp(20px,6.34vw,45px);padding-inline:2.8vw;max-width:800px}
+  .steps{width:100%;height:calc(520.88px * var(--demo-unit));margin-top:36px;display:block}
+  .steps .step{position:absolute;top:0;left:50%;transform:translate3d(calc(-50% + var(--slot)*104.6%),0,0)}
+  .steps .anchor-3{position:absolute;left:7%;top:calc(100% + 16px);margin:0}
+  .games .anchor-0{margin-left:auto;margin-right:7%}
+  .how+.games{padding-top:154px}
+  .step-no{font-size:22px;width:33px;height:42px}
   .step p{color:#757575}
   .games,.characters,.reviews{padding-top:var(--block)}
   .games h2{max-width:665px}
@@ -32,25 +36,8 @@
   .game-nav button{width:49px;height:49px}
   .game-nav img{width:40px}
   .deck{position:relative;top:auto;margin-top:28px;zoom:var(--game-unit,.8)}
-  .game-card.before,.game-card.before:hover{transform:translate(-415px,135px) rotate(-13deg)}
-  .game-card.after,.game-card.after:hover{transform:translate(415px,135px) rotate(13deg)}
-  .game-card .small{top:503px;min-height:50px;width:166px;left:148.5px;font-size:21px}
-  .characters .actions{inset:auto;margin-top:22px}
-  .roster{margin-top:37px;width:min(96%,720px);height:auto;aspect-ratio:3}
-  .tag{font-size:clamp(9px,2.4vw,13px);padding:4px 7px;min-width:0;height:auto;border-radius:6px;gap:4px}
-  .tag i{width:6px;height:6px}
-  .tag-0{left:10%;top:-10%}
-  .tag-1{left:34%;top:94%}
-  .tag-2{left:72%;top:-10%}
-  .roster-nav{top:auto;margin:24px auto 0;width:min(290px,86%)}
-  .roster-nav>button{width:46px;height:46px}
-  .pages button{width:22px}
-  .pages button::after{width:8px;height:8px}
-  .detail{padding:24px 18px;gap:16px}
-  .detail h3{font-size:23px}
-  .detail p{font-size:17px}
-  .dialog-actions{gap:9px;justify-content:center;flex-wrap:wrap}
-  .dialog-actions .white{padding:0 14px}
+  .game-card{transform:translate(calc(var(--dx)*433px),calc(var(--depth)*136px)) rotate(calc(var(--angle)*13deg))}
+  .game-card .small{top:503px;min-height:54px;width:240px;font-size:22px}
   .friends{padding-top:var(--block)}
   .friends .try{display:flex;top:auto;margin:23px auto 0;left:auto;width:170px;height:46px}
   .friend-row{margin-top:32px;gap:12px;flex-direction:column;align-items:center;width:calc(100% - 32px);height:auto}
@@ -59,9 +46,9 @@
   .friend-nav button{font-size:clamp(14px,3.55vw,19px);line-height:1.08;min-height:clamp(95px,22vw,138px);padding:0 7px;border-radius:16px;color:#929292}
   .friend-nav button br{display:none}
   .friend-picture{flex:none;aspect-ratio:583/428}
-  .review-stack{width:calc(100% - 32px);max-width:600px;height:342px}
+  .review-stack{width:calc(100% - 32px);max-width:600px;height:322px}
   .review{top:34px;height:calc(100% - 34px);display:flex;flex-direction:column;padding:22px}
-  .back-one,.back-two{top:17px;height:12px}
+  .back-one,.back-two{top:17px;height:46px}
   .back-two{top:0}
   .rating,.review blockquote,.author{position:relative;inset:auto;width:auto}
   .rating{display:flex;align-items:center;gap:12px;padding-right:64px}
@@ -77,42 +64,43 @@
   .author small{font-size:14px;color:#888;line-height:1.22}
   .closing{padding:120px 0 110px}
   .closing .lead{max-width:500px;line-height:1.2}
-  .closing .upload{width:198px;font-size:19px;height:49px;gap:10px;margin-top:26px}
+  .closing .upload{width:239px;font-size:19px;height:49px;gap:10px;margin-top:26px}
   .closing .upload img{width:20px;height:20px}
   .closing-bg{inset:30px 0 0}
-  footer{height:auto;min-height:285px;padding:42px var(--pad) 18vw;display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:30px}
+  footer{height:auto;min-height:285px;padding:42px var(--pad) calc(38.2vw + 52px);display:grid;grid-template-columns:1fr auto;align-content:start;row-gap:30px}
   footer p,footer nav,.socials{position:relative;inset:auto}
   footer p{font-size:clamp(18px,4.7vw,27px);line-height:1.1}
-  footer nav{font-size:16px;gap:7px}
+  footer nav{gap:17px}
   .socials{font-size:16px;grid-column:span 2}
   .socials>div{margin-top:9px}
   .socials a{height:34px}
-  .brand-bottom{height:auto;aspect-ratio:1728 / 282}
+  .brand-bottom{height:auto;aspect-ratio:1728 / 660;bottom:18px}
 }
 @media(max-width:665px){
-  .hero .actions,.characters .actions{padding-inline:10px}
+  .hero .actions{padding-inline:6px;flex-wrap:nowrap;gap:7px}
+  .hero .actions .button{padding-inline:clamp(9px,3vw,18px);gap:6px}
   .step p{font-size:21px}
   .step-4 p{font-size:20px}
   .games h2{font-size:clamp(26px,7.28vw,40px)}
   .games .lead{margin-top:17px}
   .characters .lead{max-width:430px}
-  .characters .actions .white{width:auto}
 }
 @media(max-width:425px){
-  header nav{gap:10px;font-size:13px}
-  header .upload{padding-inline:11px;gap:6px;font-size:13px}
-  .review-stack{height:354px}
-  .rating{gap:8px}
+  .review-stack{height:314px}
+  .rating{gap:8px;padding-right:60px}
   .stars{width:62px}
 }
 @media(max-width:374px){
-  header nav a:last-child{display:none}
+  header nav,footer nav{font-size:13px}
+  .hero .actions .button{padding-inline:8px;gap:4px}
+  .hero .actions img{width:15px;height:15px}
   .actions .button{padding-inline:11px;font-size:13px}
-  .stars{display:none}
-  .review-stack{height:386px}
+  .rating{display:grid;justify-items:start;gap:5px}
+  .rating .stars{width:72px}
+  .hero .actions .button,.hero header nav{font-size:13px}
+  .review-stack{height:344px}
   .review{padding:20px 17px}
-  .review blockquote{margin-top:30px;line-height:1.22}
-  .tag{font-size:9px;padding:4px}
+  .review blockquote{margin-top:18px;line-height:1.22}
 }
 @media(max-width:899px){
   .hero .actions{inset:auto;position:relative;margin:0 auto}
@@ -124,4 +112,13 @@
 @media(min-width:535px) and (max-width:899px){
   .hero{min-height:624px}
   .hero .intro-title{margin-top:clamp(114px,15svh,178px)}
+}
+
+@media(max-width:899px){
+  .trail.open .port-window,.free-visitor{pointer-events:auto;touch-action:none;cursor:grab;-webkit-touch-callout:none}
+  .trail .port-window[data-lifted]{opacity:0;pointer-events:none}
+  .free-visitor{position:absolute;z-index:3;overflow:hidden;border-radius:0 0 45% 45% / 0 0 14% 14%}
+  .free-visitor .visitor{pointer-events:none;transition:scale .22s var(--spring)}
+  .free-visitor[data-held]{z-index:4;cursor:grabbing}
+  .free-visitor[data-held] .visitor{scale:1.045}
 }

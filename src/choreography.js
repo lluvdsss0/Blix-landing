@@ -110,7 +110,7 @@ export function choreography(stage,view,zoom){
   }
   const intro=all('.how h2 span')
   const introY=box(get('.how h2')).y
-  const entry=Math.max(.13*unit,Math.min(.29*unit,introY-at-.52*height))
+  const entry=Math.max(.13*unit,Math.min((small?.195:.29)*unit,introY-at-.52*height))
   ;[0,4,3,2,5,7].forEach((w,i)=>{
     cue(i,word(intro[w],routes[i].side<0?.29:.75,w>=4),at,entry)
   })
@@ -118,12 +118,15 @@ export function choreography(stage,view,zoom){
   // Layout determines the number of columns. Keep one demonstrator per
   // task and give the other available hands a grip on the same board.
   const rows=[]
-  all('.step').forEach((el,n)=>{
+  const steps=all('.step')
+  steps.forEach((el,n)=>{
+    if(small&&n>0)return
     const b=box(el)
+    if(small)b.x=(width-b.w)/2
     if(!rows.length||Math.abs(rows[rows.length-1][0].y-b.y)>2)rows.push([])
     rows[rows.length-1].push({...b,n})
   })
-  const rowDuration=Math.min(unit*.235,rows[0][0].h*.46)
+  const rowDuration=Math.min(unit*(small?.162:.235),rows[0][0].h*.46)
   const compactLayout=width<666
   const startOf=(b,first)=>first
     ?Math.max(at+entry*1.35,b.y-height*.78)
@@ -146,14 +149,16 @@ export function choreography(stage,view,zoom){
       const left=routes[partner].side<0
       const grip=point(b,left?.084:.916,.103)
       const placed=cue(partner,grip,start,rowDuration*.84,.045*(n%3))
-      const mount=seat(b,placed,(left?-6:6)*k,12*k,k)
+      const mount=small||!n?null:seat(b,placed,(left?-6:6)*k,12*k,k)
       grip.mount=mount
+      if(small)grip.board=partner
       const guide=point(b,.5,.61,{mount,guide:b.el,scale:.82})
+      if(small)guide.board=lead
       cue(lead,guide,start,rowDuration,.26+.085*(n%3))
       // Once the board is seated its second hand points out the relevant
       // detail. If the demonstrator has to dock, take over its live grip.
       const transfer=tracks[lead].end-unit*.157
-      if(placed&&until-placed.land>unit*.29){
+      if(!small&&placed&&until-placed.land>unit*.29){
         const pass=transfer<until-unit*.14
         const detail=row.length===1?[left?.194:.806,.718]:details[n][left?0:1]
         const reach=pass?guide:point(b,...detail,{mount,scale:small?.72:.91})
@@ -173,7 +178,8 @@ export function choreography(stage,view,zoom){
       const [x,y]=positions[Math.floor(slot/boards.length)]
       const target=point(b,x,y,{mount,scale:compactLayout?.68:.84})
       const titleGrip=slot<boards.length
-      if(titleGrip){
+      if(small)target.board=i
+      if(!small&&titleGrip){
         const title=b.el.querySelector('h3')
         const text=document.createRange()
         text.selectNodeContents(title)
@@ -181,7 +187,7 @@ export function choreography(stage,view,zoom){
         Object.assign(target,point(range,.86,1),{button:title,dx:.36*range.w,dy:range.h*.5,scale:small?.68:.84})
       }
       const joined=cue(i,target,start,rowDuration,.15+.15*slot++)
-      if(titleGrip&&joined&&until-joined.land>unit*.26)
+      if(!small&&titleGrip&&joined&&until-joined.land>unit*.26)
         cue(i,point(b,.5,.234,{mount,scale:.72}),until-unit*.22,unit*.127,0)
     })
   })
@@ -217,23 +223,18 @@ export function choreography(stage,view,zoom){
   cue(4,point(slot,.635,.88,{mount:rack,control:'.game-card.current .button'}),media+unit*.065,unit*.22)
 
   const characterWords=all('.characters h2 span')
-  const actions=all('.characters .actions .button')
   const roster=box(get('.roster'))
-  const crew=[1,4,5]
-  const navButtons=all('.roster-nav>button')
-  const rosterTargets=[navButtons[0],get('.pages'),navButtons[1]]
+  const pages=all('.pages button')
+  const left=get('.roster .previous'),right=get('.roster .next')
   const arrive=box(get('.characters h2')).y-height*.68
-  crew.forEach((i,j)=>{
+  ;[1,4,5].forEach((i,j)=>{
     cue(i,word(characterWords[[0,2,4][j]],.7,j!==0),arrive,unit*.198)
-    if(i!==4){
-      const button=actions[i===1?0:1]
-      cue(i,tap(button,i===1?.13:.87,.74),box(button).y-height*.59,unit*.14)
-    }
-    const label=get('.roster .tag-'+j)
-    const target=mark(label,.5,.75,{control:'.roster .tag-'+j,compact:small?1:0})
-    cue(i,target,roster.y-height*.428-unit*(i===4?.134:0),unit*.16)
-    const nav=rosterTargets[j]
-    cue(i,tap(nav,.51,.67),box(nav).y-height*.60,unit*.20)
+    const tag='.roster .tag-'+(small?0:j)
+    const contact=small&&j!==1?
+      point(roster,j?.74:.28,.42):mark(get(tag),.5,.75,{control:tag,compact:small?1:0})
+    cue(i,contact,roster.y-height*.52-unit*(i===4?.094:0),unit*.18)
+    const nav=small?pages[[1,4,7][j]]:[left,pages[4],right][j]
+    cue(i,tap(nav,.51,.57),box(nav).y-height*(small?.59:.48),unit*.185)
   })
 
   const together=all('.friends h2 span')
@@ -263,7 +264,34 @@ export function choreography(stage,view,zoom){
 
   // Guide elements run on the original demo clock. Read the contact only
   // for the active pair of keys; no per-frame search through offscreen DOM.
+  let mobileBoards
+  function onBoard(i,real){
+    // Interpolate the two visible cards' own contact points while dragging.
+    // No stale offscreen target and no jump at the midpoint of a swipe.
+    if(!mobileBoards){
+      mobileBoards=steps.map((el,n)=>{
+        const b=el.getBoundingClientRect()
+        const weight=1-Math.abs((b.left+b.width/2-width/2)/(b.width*1.046))
+        return {el,n,b,weight}
+      }).filter(a=>a.weight>0)
+    }
+    let x=0,y=0,scale=0,total=0
+    for(const {el,n,b,weight} of mobileBoards){
+      const transfer=beat(scrollPosition,tracks[owner[n]].end-unit*.14,tracks[owner[n]].end)
+      const contact=el.querySelector('.demo-hand').getBoundingClientRect()
+      const marks=[[.10,.12],[.9,.12],[.16,.80],[.85,.82],[.21,.4],[.78,.41]]
+      const [rx,ry]=marks[i]
+      const active=contact.width?(owner[n]===i?1:helper[n]===i?transfer:0):0
+      x+=weight*(mix(b.left+b.width*rx,contact.left,active))
+      y+=weight*(real+(mix(b.top+b.height*ry,contact.top,active)))
+      scale+=weight*(mix(.72,contact.width/12*1.35,active))
+      total+=weight
+    }
+    return total?{x:x/total,y:y/total,scale:scale/total,compact:1}:null
+  }
+  let scrollPosition=0
   function sample(p,real){
+    if(p.board!==undefined)return onBoard(p.board,real)||p
     if(!p.mount&&!p.guide&&!p.control)return p
     const {mount}=p
     let x=p.x,y=p.y,scale=p.scale
@@ -335,6 +363,7 @@ export function choreography(stage,view,zoom){
   }
   function draw(scroll,real,poses){
     accents.clear()
+    mobileBoards=null;scrollPosition=scroll
     for(const el of props.keys())props.set(el,0)
     for(const obj of seats)place(obj,scroll)
     const result=tracks.map((track,i)=>direct(track,poses[i],scroll,real))

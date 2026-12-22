@@ -1,4 +1,4 @@
-export const appURL = 'https://blix-git-main-lluvdsss0.vercel.app/'
+export const appURL = 'https://blix-omega.vercel.app/'
 export const social = {vk:'https://vk.ru/club244273907', telegram:'https://t.me/blix_edu'}
 export const games = [
   {id:'stock', title:'Биржа', copy:['При правильном ответе график','будет подниматься, при ложном','накопленный опыт упадет']},
@@ -24,7 +24,7 @@ export const groups = [
   [['Экономист','#ffac18'],['Программист','#0a999c'],['Археолог','#ef7235']]
 ]
 const colors = new Map(groups.flat())
-colors.set('Микроэкономист',colors.get('Экономист'))
+colors.set('Микроэкономист','#9df026')
 export const fieldColor = field => colors.get(field) || '#9df026'
 export const features = [
   ['Проходи задания','вместе с другом'],

@@ -1,0 +1,355 @@
+.db-arena {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  flex: 3 1 270px;
+  min-height: 210px;
+  max-height: 300px;
+  touch-action: none;
+  overscroll-behavior: contain;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+  border-radius: 19px;
+  border: 1px solid #ffffff16;
+  background:
+    radial-gradient(ellipse at 75% 58%, #6630386e, transparent 58%),
+    radial-gradient(ellipse at 20% 65%, #23545061, transparent 43%), linear-gradient(180deg, #1b1b24, #222331);
+}
+.db-arena > * {
+  pointer-events: none;
+}
+.db-grid,
+.db-rim,
+.db-warning,
+.db-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.db-grid {
+  background:
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px), linear-gradient(#ffffff0a 1px, transparent 1px);
+  background-size: 27px 27px;
+  background-position: center;
+}
+.db-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.db-arena[data-stage="boss"] {
+  border-color: #f5c15d99;
+  box-shadow:
+    0 0 16px #2bdb9824,
+    inset 0 0 22px #ffc65d10;
+}
+.db-boss {
+  position: absolute;
+  right: 8%;
+  top: 6%;
+  color: #ffda8b;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.db-boss i {
+  height: 4px;
+  width: 55px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #f5653d 15%, #ffffff26 15%);
+}
+.db-edge {
+  transition: opacity 0.1s;
+  opacity: 0;
+}
+.db-arena[data-aim="up"] .db-edge {
+  opacity: 1;
+  background: linear-gradient(180deg, #58ffb92b, transparent 20%);
+}
+.db-arena[data-aim="left"] .db-edge {
+  opacity: 1;
+  background: linear-gradient(90deg, #58ffb92b, transparent 20%);
+}
+.db-arena[data-aim="right"] .db-edge {
+  opacity: 1;
+  background: linear-gradient(-90deg, #58ffb92b, transparent 20%);
+}
+.db-rim {
+  opacity: 0;
+  color: #34d399;
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    inset 0 0 52px currentColor;
+}
+.db-arena[data-outcome="damage"] .db-rim {
+  color: #f94839;
+  background: #ff252536;
+}
+.db-arena[data-outcome="finish"] .db-rim {
+  color: #ffd56a;
+  background: #fffbd951;
+}
+.db-hero,
+.db-posture,
+.db-hero-body,
+.db-feet,
+.db-hero-shadow {
+  transform-origin: 83px 179px;
+}
+.db-guard {
+  transform-origin: 100px 142px;
+}
+.db-sword {
+  transform-origin: 60px 147px;
+}
+.db-cloak {
+  transform-origin: 72px 136px;
+  animation: db-cloak 2.4s ease-in-out infinite alternate;
+}
+.db-sword-light,
+.db-smoke,
+.db-hurt {
+  opacity: 0;
+}
+.db-blink {
+  transform-origin: 94px 119px;
+  animation: db-blink 4.9s linear infinite;
+}
+.db-posture,
+.db-guard {
+  transition: transform 95ms ease-out;
+}
+.db-arena[data-aim="up"] .db-posture {
+  transform: scale(1.08, 0.82) rotate(-4deg);
+}
+.db-arena[data-aim="left"] .db-posture {
+  transform: translateX(-6px) rotate(-5deg);
+}
+.db-arena[data-aim="right"] .db-posture {
+  transform: translateX(5px) rotate(4deg) scale(1.04, 0.96);
+}
+.db-arena[data-aim="right"] .db-guard {
+  transform: translate(6px, -11px) rotate(-10deg) scale(1.1);
+}
+.db-dragon,
+.db-chest {
+  transform-origin: 262px 179px;
+}
+.db-wings {
+  transform-origin: 267px 119px;
+}
+.db-tail {
+  transform-origin: 289px 155px;
+}
+.db-head {
+  transform-origin: 244px 118px;
+}
+.db-jaw {
+  transform-origin: 229px 110px;
+}
+.db-forearm {
+  transform-origin: 246px 143px;
+}
+.db-paw {
+  transform-origin: 231px 179px;
+}
+.db-flame {
+  transform-origin: 187px 115px;
+}
+.db-wave {
+  transform-origin: 55px 176px;
+}
+.db-wall,
+.db-splinter,
+.db-deflect {
+  transform-origin: 139px 138px;
+}
+.db-orb {
+  transform-origin: 154px 136px;
+}
+.db-dust {
+  transform-origin: 81px 178px;
+}
+.db-trail {
+  transform-origin: 180px 111px;
+}
+.db-stars,
+.db-wind {
+  transform-origin: 231px 95px;
+}
+.db-spiral {
+  transform-origin: 219px 91px;
+}
+.db-poof {
+  transform-origin: 248px 166px;
+}
+.db-arena:not([data-attack]) .db-chest,
+.db-arena:not([data-attack]) .db-hero-body {
+  animation: db-breathe 1.8s ease-in-out infinite alternate;
+}
+.db-arena:not([data-attack]) .db-head {
+  animation: db-watch 1.8s ease-in-out infinite alternate;
+}
+.db-wings {
+  animation: db-wings 2.3s ease-in-out infinite alternate;
+}
+.db-arena:not([data-attack]) .db-tail {
+  animation: db-tail 2.1s ease-in-out infinite alternate;
+}
+.db-core,
+.db-mouth {
+  animation: db-heat 1.4s ease-in-out infinite alternate;
+}
+.db-embers circle,
+.db-smoke circle {
+  opacity: 0;
+  animation: db-rise 2.4s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.db-smoke circle {
+  animation-name: db-smoke;
+}
+.db-embers circle:nth-child(n + 5) {
+  visibility: hidden;
+}
+.db-arena:has(.db-time[data-danger="urgent"]) .db-embers circle {
+  visibility: visible;
+}
+.db-arena:not([data-stage="fresh"]) .db-smoke {
+  opacity: 0.53;
+}
+.db-arena:not([data-stage="fresh"]) .db-sword-light {
+  opacity: 0.24;
+}
+.db-arena[data-stage="boss"] .db-sword-light {
+  animation: db-heat 0.76s ease-in-out infinite alternate;
+}
+.db-arena[data-stage="boss"] .db-blade {
+  fill: #81ffba;
+}
+.db-arena[data-stage="boss"] .db-smoke {
+  opacity: 1;
+}
+.db-arena[data-stage="boss"] .db-wings {
+  animation-name: db-weary;
+}
+.db-arena[data-stage="boss"]:not([data-attack]) .db-head {
+  animation: db-heavy 1.05s ease-in-out infinite alternate;
+}
+.db-arena[data-paused="true"] * {
+  animation-play-state: paused !important;
+}
+@keyframes db-breathe {
+  to {
+    transform: scale(1.012, 0.968);
+  }
+}
+@keyframes db-cloak {
+  to {
+    transform: rotate(8deg) scaleX(1.07);
+  }
+}
+@keyframes db-blink {
+  0%,
+  51%,
+  56%,
+  100% {
+    transform: scaleY(1);
+  }
+  54% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes db-watch {
+  to {
+    transform: translateY(2.5px) rotate(-2deg);
+  }
+}
+@keyframes db-heavy {
+  from {
+    transform: translateY(2px);
+  }
+  to {
+    transform: translateY(7px) rotate(-7deg);
+  }
+}
+@keyframes db-wings {
+  from {
+    transform: rotate(6deg) scaleY(0.93);
+  }
+  to {
+    transform: rotate(-4deg) scaleY(1.03);
+  }
+}
+@keyframes db-weary {
+  from {
+    transform: rotate(9deg) scaleY(0.76);
+  }
+  to {
+    transform: rotate(19deg) scaleY(0.68);
+  }
+}
+@keyframes db-tail {
+  to {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes db-heat {
+  from {
+    opacity: 0.36;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
+@keyframes db-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-23px, -49px);
+    opacity: 0;
+  }
+}
+@keyframes db-smoke {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-28px, -46px) scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes db-nod {
+  to {
+    transform: rotate(6deg) scale(1.07);
+  }
+}
+@keyframes db-joy {
+  40% {
+    transform: translateY(-8px) rotate(10deg);
+  }
+  72% {
+    transform: rotate(-6deg);
+  }
+}
+
+.play-frame .db-arena {width:100%;height:100%;max-height:none;min-height:0;border:0;border-radius:inherit}
+.play-frame .db-grid {background-size:7.14% 12%}
+.play-frame .db-boss {font:600 clamp(10px,1.13vw,17px) 'Inter Tight',sans-serif}

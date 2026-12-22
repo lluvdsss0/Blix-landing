@@ -1,5 +1,5 @@
-import React, {useId} from 'react'
-import {asset,pointers} from './common'
+import React, {useId,useLayoutEffect,useRef} from 'react'
+import {asset,pointers,mobile} from './common'
 import {routes} from './flight'
 import './portal.css'
 
@@ -20,7 +20,98 @@ const portraits=[
   ['group1',1086,362,'699 17 211 247','M703 0H909V270H703Z']
 ]
 
+// The rim remains anchored. Once lifted, a visitor has its own document
+// coordinates, even if its original portal winds back into a cursor.
+function useLift(){
+  const node=useRef(null)
+  useLayoutEffect(()=>{
+    const source=node.current,layer=source.closest('.trails')
+    let free,drag,raf
+    function reset(){
+      drag=null;cancelAnimationFrame(raf)
+      free?.remove();free=null
+      source.removeAttribute('data-lifted')
+    }
+    const clamp=(a,b)=>Math.max(0,Math.min(a,b))
+    function moveToFinger(){
+      const rect=layer.getBoundingClientRect()
+      free.style.left=clamp(drag.x-rect.left-drag.dx,rect.width-free.offsetWidth)+'px'
+      free.style.top=clamp(drag.y-rect.top-drag.dy,rect.height-free.offsetHeight)+'px'
+    }
+    function coast(){
+      if(!drag?.moved)return
+      const zone=Math.min(86,innerHeight*.145)
+      const speed=12*(Math.max(0,drag.y-(innerHeight-zone))-Math.max(0,zone-drag.y))/zone
+      if(speed){
+        window.scrollBy({top:speed,behavior:'instant'})
+        moveToFinger()
+      }
+      raf=requestAnimationFrame(coast)
+    }
+    function down(e){
+      if(!mobile.matches||drag||!e.isPrimary||e.button!==0)return
+      const target=e.currentTarget
+      if(!free&&!source.closest('.open'))return
+      const rect=target.getBoundingClientRect()
+      drag={target,id:e.pointerId,x:e.clientX,y:e.clientY,dx:e.clientX-rect.left,dy:e.clientY-rect.top,rect}
+      target.setPointerCapture(e.pointerId)
+    }
+    function move(e){
+      if(!drag||drag.id!==e.pointerId)return
+      if(!drag.moved){
+        if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<4)return
+        drag.moved=true
+        if(!free){
+          free=source.cloneNode(true)
+          free.className='free-visitor'
+          const clip=free.querySelector('clipPath')
+          clip.id+='-free'
+          free.querySelector('image').setAttribute('clip-path','url(#'+clip.id+')')
+          free.style.width=drag.rect.width+'px'
+          free.style.height=drag.rect.height+'px'
+          layer.append(free)
+          source.dataset.lifted='true'
+          connect(free)
+        }
+        free.dataset.held='true'
+        raf=requestAnimationFrame(coast)
+      }
+      drag.x=e.clientX;drag.y=e.clientY
+      moveToFinger()
+    }
+    function end(e){
+      if(!drag||drag.id!==e.pointerId)return
+      if(e.type==='lostpointercapture'&&e.target!==e.currentTarget)return
+      if(!drag.moved&&free&&e.type==='pointerup')return reset()
+      if(free)delete free.dataset.held
+      drag=null;cancelAnimationFrame(raf)
+    }
+    function connect(el){
+      el.addEventListener('pointerdown',down)
+      el.addEventListener('pointermove',move)
+      el.addEventListener('pointerup',end)
+      el.addEventListener('pointercancel',end)
+      el.addEventListener('lostpointercapture',end)
+    }
+    connect(source)
+    mobile.addEventListener('change',reset)
+    window.addEventListener('orientationchange',reset)
+    return ()=>{
+      reset()
+      source.removeEventListener('pointerdown',down)
+      source.removeEventListener('pointermove',move)
+      source.removeEventListener('pointerup',end)
+      source.removeEventListener('pointercancel',end)
+      source.removeEventListener('lostpointercapture',end)
+      mobile.removeEventListener('change',reset)
+      window.removeEventListener('orientationchange',reset)
+    }
+  },[])
+  return node
+}
+
 export function Traveler({index:i}){
+  const visitor=useLift()
   const [tone,name]=pointers[i], [file,w,h,box,clip]=portraits[i]
   const id='window'+useId().replace(/:/g,'')
   const direction=i===0?'down':i===1?'side':'up'
@@ -29,7 +120,7 @@ export function Traveler({index:i}){
     <svg className="tip" viewBox="0 0 17 19" fill="var(--tone)">
       <path d="M1 1L16 7.5 9.2 10.1 6 17Z" stroke="white" strokeWidth="1.5" strokeLinejoin="round" paintOrder="stroke"/>
     </svg>
-    <div className="port-window">
+    <div ref={visitor} className="port-window">
       <svg className="visitor" viewBox={box} preserveAspectRatio="xMidYMax meet">
         <defs><clipPath id={id}><path d={clip}/></clipPath></defs>
         <image width={w} height={h} href={asset(file+'.webp')} clipPath={'url(#'+id+')'}/>

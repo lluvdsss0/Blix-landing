@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react'
-import {appURL} from './content'
+
 
 export const asset = file => './assets/' + file
 export const clamp = value => Math.max(0, Math.min(1, value))
@@ -19,8 +19,8 @@ export function Lines({lines}) {
   return lines.map((line,i)=><React.Fragment key={i}>{i>0 && <><br/>{' '}</>}{line}</React.Fragment>)
 }
 export function Upload({className='',icon=true,children}) {
-  return <a className={'button upload '+className} href={appURL}>
-    {icon && <img src={asset('up.svg')} alt=""/>}{children||'Загрузить'}
+  return <a className={'button upload '+className} href="#play/duel">
+    {icon && <img src={asset('up.svg')} alt=""/>}{children||'Загрузить статью'}
   </a>
 }
 export function Heading({children,hero=false}) {
@@ -33,18 +33,6 @@ export function Heading({children,hero=false}) {
   </H>
 }
 export const pointers = [['blue','Экономист'],['ink','Литератор'],['lime','Биолог'],['teal','Астроном'],['coral','Историк'],['violet','Художник']]
-export function useSwipe(callback){
-  const origin=useRef(null)
-  return {
-    onTouchStart:e=>{origin.current=[e.touches[0].clientX,e.touches[0].clientY]},
-    onTouchEnd:e=>{
-      if(!origin.current)return
-      const end=e.changedTouches[0], dx=end.clientX-origin.current[0],dy=end.clientY-origin.current[1]
-      origin.current=null
-      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.3)callback(dx<0?1:-1)
-    }
-  }
-}
 // Coordinates on the three 2172 × 724 artwork sheets. Boundaries follow the
 // transparent space between neighbours, including the prism and scales.
 const partitions=[

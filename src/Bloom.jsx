@@ -11,9 +11,11 @@ const parts=[
   ['high-leaf', 'M474 281C510 160 534 186 587 163Q600 157 604 149Q604 185 578 211C552 215 510 263 474 281Z'],
   ['corolla', 'M476 218C464 208 439 210 409 188Q364 169 350 206C352 171 375 129 423 172C408 125 391 132 382 139Q401 99 453 144L450 120L433 120L430 112L440 108L456 129L453 108L444 98L444 87L455 87L468 118L475 101L481 109L474 128Q525 89 490 65C536 64 560 139 514 168Q478 176 476 218Z']
 ]
-function Crystal({x,y,angle=0,amber=false,order}){
+function Crystal({x,y,angle=0,amber=false,order,onPick}){
   const [a,b,c,d]=amber?['#ffdb84','#ffa942','#cf672b','#f78d30']:['#c6ffad','#64d991','#188570','#33ae80']
-  return <g transform={'translate('+x+' '+y+') rotate('+angle+')'}>
+  return <g transform={'translate('+x+' '+y+') rotate('+angle+')'} data-crystal={onPick&&order}
+    onClick={onPick?()=>onPick(order):undefined}>
+    {onPick&&<circle r="32" fill="transparent"/>}
     <g className={'gem gem-'+order}>
       <path d="M0-21L12-5 9 10-3 20-11 9-10-6Z" fill={b}/>
       <path d="M0-21L2 0-10-6Z" fill={a}/>
@@ -26,12 +28,15 @@ function Crystal({x,y,angle=0,amber=false,order}){
   </g>
 }
 const beam='M87 247L165 289L232 253L276 278L344 325L427 335'
-export function Bloom({active}){
+export function Bloom({active,level,move,onPick}){
   const ref=useRef(null),visible=useVisible(ref),id='bloom'+useId().replace(/:/g,'')
   const url=key=>'url(#'+id+key+')'
   const part=key=><g className={key} clipPath={url(key)}><use href={'#'+id+'art'}/></g>
-  return <div ref={ref} className={'botany'+(active&&visible?' growing':'')}>
-    <svg viewBox="0 0 680 454" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Кристаллы соединяются, и из скалы вырастает цветок">
+  const playing=level!==undefined
+  return <div ref={ref} className={'botany'+(playing?' garden':active&&visible?' growing':'')}
+    data-growth={level} data-choice={move?.choice} data-success={move?.success}
+    style={playing?{'--growth':level,'--bloom':level===5?1:0}:undefined}>
+    <svg viewBox="0 0 680 454" preserveAspectRatio={playing?'xMidYMid meet':'xMidYMid slice'} role="img" aria-label="Кристаллы соединяются, и из скалы вырастает цветок">
       <defs>
         <image id={id+'art'} width="680" height="454" preserveAspectRatio="none" href={asset('bloom.webp')}/>
         {parts.map(([key,d])=><clipPath id={id+key} key={key}><path d={d}/></clipPath>)}
@@ -56,17 +61,19 @@ export function Bloom({active}){
         <path className="charge" pathLength="1" d={beam} opacity=".18" strokeWidth="7"/>
         <path className="charge" pathLength="1" d={beam} strokeWidth="2.3"/>
       </g>
-      <Crystal x={87} y={247} angle={6} order={0}/>
-      <Crystal x={165} y={289} angle={3} order={1}/>
-      <Crystal x={232} y={253} angle={4} order={2}/>
-      <Crystal x={140} y={205} angle={28} order={3} amber/>
-      <Crystal x={96} y={320} angle={23} order={4} amber/>
+      {[ [87,247,6],[165,289,3],[232,253,4],[140,205,28],[96,320,23] ].map(([x,y,angle],order)=>
+        <Crystal key={order} {...{x,y,angle,order}} amber={order>2} onPick={onPick}/>)}
       <g className="sprout">
         {part('left-leaf')}{part('low-leaf')}{part('high-leaf')}
         <path d="M422 340Q429 317 457 285C479 257 482 226 461 215C441 204 424 208 420 224Q424 242 439 226Q435 245 419 238C397 226 422 184 473 212L491 177C482 221 515 234 463 293L430 344Z" fill={url('stem')}/>
         <path d="M424 340Q435 314 459 287T481 238" fill="none" stroke="#a1e06b" strokeWidth="5"/>
         {part('corolla')}
       </g>
+      {playing&&move&&<g key={move.id} className="spark-trail" fill="none" strokeWidth={3}
+        stroke={move.success?'#abffb0':'#ff946a'}>
+        <circle r={21} cx={[87,165,232,140,96][move.choice]} cy={[247,289,253,205,320][move.choice]}/>
+        <path pathLength={1} d={'M'+[87,165,232,140,96][move.choice]+' '+[247,289,253,205,320][move.choice]+' Q315 175 430 337'}/>
+      </g>}
       <circle className="flash" cx="458" cy="199" r="152" fill={url('light')}/>
       {Array.from({length:22},(_,i)=>{
         const angle=i*2.4,r=86+i%7*17

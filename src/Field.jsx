@@ -9,15 +9,15 @@ export function Field({name}){
   const clock=useRef(0)
   useEffect(()=>{
     const canvas=ref.current,ctx=canvas.getContext('2d')
-    const footer=name==='footer', end=name==='end'
+    const footer=name==='footer', end=name==='end',play=name==='play'
     let raf,prev=0,mx,my,bounds,spots,columns,step,r,w,h,dirty=true
     function measure(){
       bounds=canvas.getBoundingClientRect()
       const host=canvas.closest('section')
-      spots=host?[...host.querySelectorAll('h1,h2,.lead,.actions,.launch-icon,header,.closing>.upload')].map(el=>{
+      spots=host?[...host.querySelectorAll('h1,h2,.lead,.actions,.launch-icon,header,.closing>.upload,.play-intro p,.play-intro .button')].map(el=>{
         const rect=document.createRange()
         rect.selectNodeContents(el)
-        const box=el.matches('h1,h2,.lead')?rect.getBoundingClientRect():el.getBoundingClientRect()
+        const box=el.matches('h1,h2,.lead,.play-intro p')?rect.getBoundingClientRect():el.getBoundingClientRect()
         return [box.x+box.width*.5-bounds.x,box.y+box.height*.5-bounds.y,box.width*.5,box.height*.5]
       }):[]
       dirty=false
@@ -45,10 +45,10 @@ export function Field({name}){
         const side=Math.abs(u-.5)*2
         const wave=2*Math.PI*u+.63*lane+(end?2.3:0)
         const crest=Math.sin(wave*1.16+.48*t)+.38*Math.cos(2.2*wave-.32*t)
-        const y=footer?h*(.47+.23*crest):h*((mobile?.232:.242)+lane*(mobile?.48:.493)
+        const y=play?h*((mobile?.494:.406)+.078*Math.sin(2*Math.PI*u*1.84+.27*t-2.2)-.078*Math.cos(u*3.2-.21*t)):footer?h*(.47+.23*crest):h*((mobile?.232:.242)+lane*(mobile?.48:.493)
           +phase*(mobile?.069:.195)*smooth(side)*Math.sin(2.5*side+.32*t+lane)
           +(mobile?.034:.051)*crest)
-        const spread=(footer?.58:.76)+.23*Math.sin(wave*1.55-t*.45)
+        const spread=(play?.95:footer?.58:.76)+.23*Math.sin(wave*1.55-t*.45)
         const lean=.31*Math.cos(wave*1.27+t*.41)
         const leaf=Math.sin((index*step/col.period)*Math.PI*6+lane*1.6)
         const color=leaf>.18?(footer?'#b2ff48':'#83d000'):(footer?'#f7f7f7':'#333831')
@@ -95,9 +95,9 @@ export function Field({name}){
       ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0)
       step=Math.max(10,Math.min(22,w/89))
       r=Math.max(.94,Math.min(2.15,step*.092))
-      const half=footer?(w<690?3:6):(w<740?5:7)
+      const half=play?(w<740?6:11):footer?(w<690?3:6):(w<740?5:7)
       const count=Math.ceil(w/step)+8
-      columns=Array.from({length:count*(footer?1:2)},(_,i)=>({
+      columns=Array.from({length:count*(footer||play?1:2)},(_,i)=>({
         lane:Math.floor(i/count),index:i%count,period:count*step,
         points:Array.from({length:half*2+1},(_,n)=>({
           j:n-half,opacity:1-.88*((n-half)/half)**2,dx:0,dy:0

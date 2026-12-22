@@ -48,7 +48,7 @@ export function useStory(){
       scale=small?1:viewport/1728
       const width=viewport/scale
       stage.style.setProperty('--unit',scale)
-      stage.style.setProperty('--demo-unit',small ? (viewport<666?Math.min(.95,(width-32)/463):Math.min(.775,(width-50)/926)):1)
+      stage.style.setProperty('--demo-unit',small ? Math.min(1.08,(width-66)/463):1)
       stage.style.setProperty('--game-unit',Math.min(.96,(width-75)/463))
       const bounds=stage.getBoundingClientRect()
       const xy=(el,cx,cy)=>{

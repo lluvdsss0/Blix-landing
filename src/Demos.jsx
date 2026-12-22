@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react'
-import {asset,Lines,useVisible,noMotion} from './common'
+import {asset,Lines,useVisible,noMotion,mobile} from './common'
 import {steps,questions,copyPrompt,appURL} from './content'
+import {useRail} from './rail'
 import {Portal} from './Portal'
 import {Result} from './Result'
 import candles from './candles.json'
@@ -139,8 +140,8 @@ function UploadStory(){
   }
   return <div className={'upload-story'+(mode?' interactive':'')} aria-label="Пример загрузки статьи в Blix"
     onKeyDown={e=>{if(e.key==='Escape')exit()}}>
-    <a className="glass" ref={opener} href={appURL}>
-      <img src={asset('glass.svg')} alt="Загрузить"/>
+    <a className="glass" ref={opener} href="#play/duel">
+      <img src={asset('glass.svg')} alt=""/><span>Загрузить статью</span>
     </a>
     <div className="upload-dialog" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();select(e.dataTransfer.files)}}>
       <strong>Добавить материал</strong>
@@ -208,14 +209,19 @@ function Replay(){
   </div>
 }
 const demos = [UploadStory, Quiz, Result, Replay, CopyStory]
-function Step({index,parts}){
+function Step({index,parts,offset}){
   const Story=demos[index],ref=useRef(null)
   const visible=useVisible(ref,'30px')
-  return <article ref={ref} className={'step step-'+index+(visible?' running':'')}>
+  return <article ref={ref} style={{'--slot':offset}} className={'step step-'+index+(visible?' running':'')}>
+    <span className="step-no" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>
     <h3>{parts[0]}</h3><p><Lines lines={parts.slice(1)}/></p>
     <Story/>
   </article>
 }
 export function Steps(){
-  return <div className="steps">{steps.map((s,i)=><React.Fragment key={i}>{i===4&&<Portal index={3}/>}<Step index={i} parts={s}/></React.Fragment>)}</div>
+  const rail=useRail(steps.length,el=>mobile.matches?el.querySelector('.step').getBoundingClientRect().width*1.046:0)
+  return <div className="steps" {...rail.bind} role="region" aria-label="Как работает Blix">
+    {steps.map((s,i)=><Step key={i} index={i} parts={s} offset={rail.offset(i)}/>)}
+    <Portal index={3}/>
+  </div>
 }
