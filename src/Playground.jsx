@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useLayoutEffect,useRef,useState} from 'react'
-import {asset} from './common'
+import {asset,SiteHeader} from './common'
 import {games,social} from './content'
 import {Field} from './Field'
 import {Bloom} from './Bloom'
@@ -10,11 +10,58 @@ import './playground.css'
 
 const directions=['left','up','right']
 const keys={ArrowLeft:0,KeyA:0,ArrowDown:0,Space:1,ArrowUp:1,ArrowRight:2,KeyD:2}
-const choiceText={
-  stock:['Цена вниз','Случайное направление','Цена вверх'],
-  duel:['Отступить','Прыгнуть','Прикрыться щитом'],
-  plant:['Левый кристалл','Средний кристалл','Правый кристалл']
+const hints={
+  stock:[['up','поднять цену'],['down','снизить цену']],
+  duel:[['up','прыгнуть'],['left','отступить'],['right','поднять щит']],
+  plant:[['left','левый кристалл'],['up','средний кристалл'],['right','правый кристалл']]
 }
+const names={left:'влево',up:'вверх',down:'вниз',right:'вправо'}
+const instruction=([direction,action])=>'Свайп '+names[direction]+' — '+action
+const idleDelay=5000
+const cueDuration=2750
+
+function SwipeHint({game}){
+  const [step,setStep]=useState(null)
+  const ref=useRef(null)
+  const sequence=hints[game]
+  useEffect(()=>{
+    const dialog=ref.current.closest('dialog')
+    let timer,visible=false
+    function cue(i){
+      if(i===sequence.length){
+        visible=false
+        setStep(null)
+        timer=setTimeout(()=>cue(0),idleDelay*2)
+        return
+      }
+      visible=true
+      setStep(i)
+      timer=setTimeout(()=>cue(i+1),cueDuration)
+    }
+    function reset(){
+      clearTimeout(timer)
+      if(visible){setStep(null);visible=false}
+      if(!document.hidden)timer=setTimeout(()=>cue(0),idleDelay)
+    }
+    const events=['pointerdown','pointermove','keydown','scroll']
+    events.forEach(name=>dialog.addEventListener(name,reset,{passive:true}))
+    document.addEventListener('visibilitychange',reset)
+    reset()
+    return ()=>{
+      clearTimeout(timer)
+      events.forEach(name=>dialog.removeEventListener(name,reset))
+      document.removeEventListener('visibilitychange',reset)
+    }
+  },[sequence])
+  const shown=step!==null
+  return <div ref={ref} className="swipe-hint" data-show={shown} aria-hidden="true">
+    {shown&&<div key={step} className="swipe-cue" style={{'--duration':cueDuration+'ms'}}>
+      <div className="swipe-track" data-direction={sequence[step][0]}><i/></div>
+      <span>{instruction(sequence[step])}</span>
+    </div>}
+  </div>
+}
+
 const random=n=>Math.floor(Math.random()*n)
 
 function Table({game}){
@@ -60,15 +107,16 @@ function Table({game}){
       if(e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||!(e.code in keys))return
       if(e.code==='Space'&&e.target.closest('button,a'))return
       e.preventDefault()
-      if(!e.repeat)play(keys[e.code])
+      if(!e.repeat)play(game==='stock'&&e.code==='ArrowUp'?2:keys[e.code])
     }
     window.addEventListener('keydown',down)
     return ()=>window.removeEventListener('keydown',down)
-  },[play])
+  },[play,game])
   const aimAt=e=>{
     const rect=e.currentTarget.getBoundingClientRect()
     const dx=e.clientX-swipe.current.x,dy=e.clientY-swipe.current.y
     if(Math.hypot(dx,dy)<13){
+      if(swipe.current.crystal!=null)return Number(swipe.current.crystal)
       if(game==='stock')return e.clientY<rect.top+rect.height*.5?2:0
       return Math.max(0,Math.min(2,Math.floor(3*(e.clientX-rect.left)/rect.width)))
     }
@@ -77,14 +125,16 @@ function Table({game}){
     return 1
   }
   const start=e=>{
-    if(e.button!==0||!e.isPrimary||lock.current||e.target.closest('[data-crystal]'))return
+    if(e.button!==0||!e.isPrimary||lock.current||swipe.current)return
     e.currentTarget.setPointerCapture(e.pointerId)
-    swipe.current={x:e.clientX,y:e.clientY,id:e.pointerId}
+    swipe.current={x:e.clientX,y:e.clientY,id:e.pointerId,crystal:e.target.closest('[data-crystal]')?.dataset.crystal}
     setAim(aimAt(e))
   }
   function stop(){swipe.current=null;setAim(null)}
-  return <>
-    <div className={'play-frame '+game} aria-label={games.find(g=>g.id===game).title} role="group"
+  const busy=!!move||aim!=null
+  return <div className={'play-frame '+game} aria-label={games.find(g=>g.id===game).title}
+      role="group" tabIndex={0} aria-keyshortcuts="ArrowLeft ArrowUp ArrowRight ArrowDown Space"
+      aria-description={hints[game].map(instruction).join('. ')}
       onPointerDown={start} onPointerMove={e=>{if(e.pointerId===swipe.current?.id)setAim(aimAt(e))}}
       onPointerUp={e=>{if(e.pointerId===swipe.current?.id){const pick=aimAt(e);stop();play(pick)}}}
       onPointerCancel={stop} onLostPointerCapture={e=>{if(e.currentTarget===e.target)stop()}} onContextMenu={e=>e.preventDefault()}>
@@ -94,20 +144,8 @@ function Table({game}){
         <Candles round="landing" outcomes={orders} animate/>
       </div>}
       {game==='plant'&&<Bloom level={progress} move={move} onPick={play}/>}
+      {!busy&&<SwipeHint game={game}/>}
     </div>
-    <div className="key-row" role="group" aria-label="Управление игрой">
-      {directions.map((direction,i)=><button key={direction}
-        className="game-key" data-active={aim===i||move?.choice===i}
-        onPointerDown={()=>{if(!lock.current)setAim(i)}} onPointerLeave={()=>setAim(null)}
-        onPointerCancel={stop} onPointerUp={()=>setAim(null)}
-        onClick={()=>play(i)} aria-label={choiceText[game][i]} title={choiceText[game][i]}
-        aria-keyshortcuts={['ArrowLeft','Space','ArrowRight'][i]}>
-        {i===1?'Пробел':<svg width="19" height="22" viewBox="0 0 19 22" aria-hidden="true">
-          <path fill="currentColor" d={i?'M2 1Q1 1 1 3V19Q1 21 3 20L18 12Q20 11 18 10Z':'M17 1Q18 1 18 3V19Q18 21 16 20L1 12Q-1 11 1 10Z'}/>
-        </svg>}
-      </button>)}
-    </div>
-  </>
 }
 
 const fromHash=()=>games.find(item=>location.hash==='#play/'+item.id)?.id
@@ -166,20 +204,17 @@ export function Playground(){
   return <dialog className="playground" ref={ref} aria-labelledby="developing" onCancel={exit}>
     {game&&<section className="play-page">
       <Field name="play"/>
-      <header>
-        <a href="#home" aria-label="На главную" className="logo"><img alt="Blix" src={asset('blix.svg')}/></a>
-        <nav aria-label="Меню"><a href="#contacts">Контакты</a>
-          <a href={'#play/'+game} aria-current="page" onClick={e=>e.preventDefault()}>Приложение</a>
-        </nav>
-      </header>
+      <SiteHeader game={game}/>
       <div className="play-intro">
-        <h1 id="developing">Сервис пока в разработке...</h1>
+        <h1 id="developing">Сервис пока в&nbsp;разработке...</h1>
         <p>Но мы делаем всё, чтобы ты смог<br/> скорее им воспользоваться!</p>
-        <a className="button" href={social.telegram} target="_blank" rel="noopener noreferrer">Узнавать об анонсах</a>
+        <div className="play-cta">
+          <a className="button" href={social.telegram} target="_blank" rel="noopener noreferrer">Узнавать об&nbsp;анонсах</a>
+          <button type="button" className="peek-back" aria-label="Вернуться на лендинг" onClick={exit}>
+            <img src={asset('portal1.webp')} alt=""/>
+          </button>
+        </div>
       </div>
-      <button type="button" className="peek-back" aria-label="Вернуться на лендинг" onClick={exit}>
-        <img src={asset('portal1.webp')} alt=""/>
-      </button>
       <div className="play-desk">
         <div className="play-tabs" role="group" aria-label="Выбор игры" onKeyDown={switchWithKeys}>
           {games.map(item=><button type="button" key={item.id} aria-label={item.title} title={item.title}

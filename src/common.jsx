@@ -7,6 +7,18 @@ export const clamp = value => Math.max(0, Math.min(1, value))
 export const smooth = value => { const t=clamp(value); return t*t*(3-2*t) }
 export const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 export const mobile = window.matchMedia('(max-width: 899px)')
+export function SiteHeader({game}){
+  return <header className="site-header">
+    <a href="#home" aria-label="Blix — на главную" className="logo">
+      <img alt="Blix" src={asset('blix.svg')}/>
+    </a>
+    <nav aria-label="Меню">
+      <a href="#contacts">Соцсети</a>
+      <a href={game?'#play/'+game:appURL} aria-current={game?'page':undefined}
+        onClick={game?e=>e.preventDefault():undefined}>Приложение</a>
+    </nav>
+  </header>
+}
 export function useVisible(element, margin='0px') {
   const [visible,setVisible] = useState(false)
   useEffect(()=>{
@@ -29,7 +41,9 @@ export function Heading({children,hero=false}) {
   return <H className={hero?'intro-title':'reveal-title'}>
     {children.map((line,i)=><React.Fragment key={line}>
       {i>0 && <><br/>{' '}</>}
-      {line.split(' ').map((word,j)=><React.Fragment key={j}>{j>0?' ':''}<span>{word}</span></React.Fragment>)}
+      {line.split(' ').map((word,j,words)=><React.Fragment key={j}>
+        {j>0&&(/^(в|к|с|и)$/i.test(words[j-1])?'\u00a0':' ')}<span>{word}</span>
+      </React.Fragment>)}
     </React.Fragment>)}
   </H>
 }

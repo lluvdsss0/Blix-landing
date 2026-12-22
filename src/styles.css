@@ -34,7 +34,7 @@ h2{font-size:64px;line-height:70px}
 h2 span{display:inline-block}
 h3{font-size:24px;line-height:29px;font-weight:500}
 .lead{position:absolute;width:100%;font-size:32px;line-height:32px;color:#575757;letter-spacing:.018em}
-.actions{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center}
+.actions{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:16px;align-items:center}
 .button{background:var(--ink);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:16px;flex-shrink:0;
   font-size:20px;line-height:1;font-weight:500;border-radius:14px;min-height:38px;
   transition:transform .26s var(--spring),background-color .22s,color .22s,box-shadow .24s}
@@ -50,15 +50,18 @@ h3{font-size:24px;line-height:29px;font-weight:500}
 .button:active{transform:scale(.965)}
 .hero{height:912px}
 .field{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;user-select:none}
-header{position:absolute;left:271px;top:40.39px;width:1186px;height:56px;background:var(--grey);border-radius:18px;
-  display:flex;align-items:center;justify-content:space-between;padding:0 25px 0 20px}
-.logo img{width:101.5px}
-header nav{display:flex;gap:60px;font-size:20px}
-header nav a{display:flex;align-items:center;min-height:44px}
+.site-header{position:relative;display:flex;align-items:center;justify-content:space-between;
+  width:82.6%;margin-inline:auto;flex:none;padding-top:clamp(18px,2.2vw,46px);font-size:clamp(15px,1.16vw,22px)}
+/* The landing's artboard scales. Keep both headers in viewport units. */
+.hero .site-header{zoom:calc(1 / var(--unit,1))}
+.site-header .logo img{width:clamp(76px,5.9vw,118px)}
+.site-header nav{display:flex;gap:clamp(32px,3.9vw,76px)}
+.site-header a{display:flex;align-items:center;min-height:44px}
+.site-header [aria-current=page]{color:#797979}
 nav a{transition:opacity .22s}
 
 .intro-title{top:323.39px}
-.hero .actions{top:508px}
+.hero .actions{top:516px}
 .hero .white{background:var(--grey);width:246px;height:46px}
 .launch{position:absolute;top:766px;left:50%;width:0;height:64px}
 .launch-icon{position:absolute;inset:0 auto auto -31.8px;width:63.6px;height:63.6px;will-change:transform,filter}
@@ -81,7 +84,7 @@ nav a{transition:opacity .22s}
 .step-no{position:absolute;z-index:7;display:grid;place-items:center;top:50%;left:0;translate:0 -50%;
   color:#929292;background:white;font-size:20px;width:30px;height:38px;padding-right:5px;border-radius:0 12px 12px 0;pointer-events:none}
 .step h3{margin-top:23px;line-height:29px}
-.step p{font-size:20px;line-height:24px;margin-top:8px;color:#989898}
+.step p{font-size:20px;line-height:24px;margin-top:11px;color:#989898}
 .sprite{position:absolute;inset:0;max-width:none;width:100%;pointer-events:none;display:block}
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}

@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react'
 import footerWordmark from './ui/footer-wordmark.svg'
 import {appURL,features,games,reviews,social,fieldColor} from './content'
-import {asset,Heading,Lines,Sprite,Upload,useVisible} from './common'
+import {asset,Heading,Lines,SiteHeader,Sprite,Upload,useVisible} from './common'
 import {FriendsArt} from './FriendsArt'
 import {useRail,wrap} from './rail'
 import {Playground} from './Playground'
@@ -15,10 +15,7 @@ import {Field,Portal,Trails,useStory} from './motion'
 function Hero({onSelect}){
   return <section className="hero" id="home">
     <Field name="hero"/>
-    <header>
-      <a href="#home" aria-label="Blix" className="logo"><img alt="blix" src={asset('blix.svg')}/></a>
-      <nav aria-label="Меню"><a href="#contacts">Контакты</a><a href={appURL}>Приложение</a></nav>
-    </header>
+    <SiteHeader/>
     <Heading hero>{['Играй и разбирайся','в сложном материале']}</Heading>
     <div className="actions">
       <a className="button white" href={social.telegram}>Узнавать об анонсах</a>
@@ -171,8 +168,8 @@ function Footer(){
   
   return <footer id="contacts">
     <p>Играй и разбирайся<br/>в сложном материале</p>
-    <nav aria-label="Контакты и приложение">
-      <a href="#socials">Контакты</a><a href={appURL}>Приложение</a>
+    <nav aria-label="Соцсети и приложение">
+      <a href="#socials">Соцсети</a><a href={appURL}>Приложение</a>
     </nav>
     <div className="socials" id="socials">
       <span>Мы в соцсетях</span>

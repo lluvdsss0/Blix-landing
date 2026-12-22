@@ -1,8 +1,8 @@
 /* Each section's vertical rhythm follows the 1728px frame. */
 .games{height:1130px;scroll-margin-top:46px}
 .games h2{top:23px}
-.games .lead{top:179px}
-.game-nav{display:flex;align-items:center;justify-content:center;position:absolute;top:270px;left:50%;transform:translateX(-50%);height:57px;z-index:4}
+.games .lead{top:185px}
+.game-nav{display:flex;gap:6px;align-items:center;justify-content:center;position:absolute;top:279px;left:50%;transform:translateX(-50%);height:57px;z-index:4}
 .game-nav button{width:53px;height:53px;display:grid;place-items:center}
 .game-nav img{width:47px;opacity:.2;transition:opacity .24s,transform .375s var(--spring)}
 .game-nav [aria-pressed=true] img{opacity:1;transform:scale(1.098)}
@@ -35,13 +35,13 @@
 .game-card .small{position:absolute;top:510px;left:50%;translate:-50% 0;width:214px;height:46px}
 .characters{height:963px}
 .characters h2{top:42px}
-.characters .lead{top:204px}
+.characters .lead{top:209px}
 .friends{height:761px}
 .friends h2{top:37px}
-.friends .try{position:absolute;top:212px;width:226px;height:42px;left:50%;margin-left:-113px;border-radius:12px}
+.friends .try{position:absolute;top:218px;width:226px;height:42px;left:50%;margin-left:-113px;border-radius:12px}
 .friend-row{display:flex;gap:20px;position:absolute;left:150px;top:333px;width:1428px;height:428px}
 .friend-nav,.friend-picture{background:var(--grey);border-radius:28.48px}
-.friend-nav{width:825px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);padding:19px 20px 19px 21px;gap:12px}
+.friend-nav{width:825px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);padding:19px 20px 19px 21px;gap:16px}
 .friend-nav button{background:#fefefe;color:#d4d4d4;font-weight:500;line-height:24px;font-size:24px;border-radius:28.48px;
   transition:transform .25s var(--spring),color .26s,box-shadow .26s}
 .friend-nav [aria-pressed=true]{color:#363636}
@@ -78,9 +78,9 @@
 .closing .upload img{width:26px;height:26px}
 footer{height:484px;background:var(--ink);color:var(--paper);text-align:left;overflow:hidden}
 footer p{position:absolute;top:48px;left:150px;line-height:35px;font-size:32px;color:#b7b7b7;letter-spacing:.01em}
-footer nav{position:absolute;top:51px;left:995px;display:grid;gap:12px;font-size:20px;letter-spacing:.01em}
+footer nav{position:absolute;top:51px;left:995px;display:grid;gap:16px;font-size:20px;letter-spacing:.01em}
 .socials{position:absolute;left:1350px;top:51px;font-size:20px;letter-spacing:.01em}
-.socials>div{display:flex;gap:6px;margin-top:12px}
+.socials>div{display:flex;gap:10px;margin-top:16px}
 .socials a{display:flex;align-items:center;gap:10px;height:30px;border-radius:12px;padding:0 6px;background:var(--paper);color:#171717;font-size:16px;font-weight:500;transition:translate .19s var(--spring)}
 .socials a:hover{translate:0 -3px}
 .socials a:first-child{width:87px}

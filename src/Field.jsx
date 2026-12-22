@@ -14,7 +14,7 @@ export function Field({name}){
     function measure(){
       bounds=canvas.getBoundingClientRect()
       const host=canvas.closest('section')
-      spots=host?[...host.querySelectorAll('h1,h2,.lead,.actions,.launch-icon,header,.closing>.upload,.play-intro p,.play-intro .button')].map(el=>{
+      spots=host?[...host.querySelectorAll('h1,h2,.lead,.actions,.launch-icon,header,.closing>.upload,.play-intro p,.play-intro .button,.play-tabs button,.peek-back')].map(el=>{
         const rect=document.createRange()
         rect.selectNodeContents(el)
         const box=el.matches('h1,h2,.lead,.play-intro p')?rect.getBoundingClientRect():el.getBoundingClientRect()
